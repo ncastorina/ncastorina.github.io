@@ -1,7 +1,8 @@
 # AGENTS.md
 
 Instrucciones para agentes de IA (y atajos para humanos) que trabajen en este repo.
-Leer también `DESIGN.md` antes de tocar estilos y `AUDIT-REPORT.md` para el contexto histórico.
+Leer también `DESIGN.md` antes de tocar estilos y `docs/audit/AUDIT-REPORT.md` para el
+contexto histórico.
 
 ## Contexto
 
@@ -14,8 +15,8 @@ tema viven en `assets/` y son generados: no se editan a mano.
 
 ## Repositorio
 
-Remoto: <https://github.com/ncastorina/nc-portfolio> (privado). `main` es la rama por
-defecto y no se commitea directo: cada cambio va en un branch + Pull Request.
+Remoto: <https://github.com/ncastorina/ncastorina.github.io> (público). `main` es la rama
+por defecto y no se commitea directo: cada cambio va en un branch + Pull Request.
 
 El repo usa **SHA-256** (`git rev-parse --show-object-format` → `sha256`). Git no puede
 hacer fetch/push entre SHA-1 y SHA-256 (`mismatched algorithms`): no re-inicializar el repo
@@ -49,10 +50,11 @@ en SHA-1 ni clonar con una versión vieja de Git. Requiere Git 2.29 o superior (
     `og:image` y `og:url` son absolutos a propósito. No reintroducir URLs absolutas para
     assets; si un CSS del tema trae una `url()` absoluta, resolverla con un override en el
     bloque inline (ya se hizo con `marble.jpg`).
-11. **Lo que se publica es `dist/`**, armado con `.\deploy.ps1` (Windows) o
-    `./deploy.command` (macOS; mismos chequeos). Nunca subir la raíz del repo: expondría los
-    `*.md` y `index.backup-audit.html`. `dist/` está gitignorado: no versionar su contenido.
-    Si se agrega una guarda a uno de los dos scripts, replicarla en el otro.
+11. **Lo que se publica es la raíz de `main`**, tal cual, en cada push (GitHub Pages, modo
+    "Deploy from a branch"). No hay build ni `dist/`. Todo lo que esté en el root queda
+    público en <https://ncastorina.github.io/>: no agregar borradores, duplicados del sitio
+    ni archivos con datos que no deban publicarse. La documentación histórica vive en
+    `docs/audit/` (también accesible desde el dominio).
 
 ## Verificación mínima antes de dar algo por terminado
 
@@ -64,13 +66,13 @@ en SHA-1 ni clonar con una versión vieja de Git. Requiere Git 2.29 o superior (
 
 # los 20 targets de lightbox existen localmente (no debe imprimir nada)
 $h = Get-Content -Raw index.html
-$lb = [regex]::Matches($h, '<a\b[^>]*href="(?:https://nc-portfolio\.netlify\.app/)?assets/images/([^"?#]+)"') |
+$lb = [regex]::Matches($h, '<a\b[^>]*href="(?:https://ncastorina\.github\.io/)?assets/images/([^"?#]+)"') |
       ForEach-Object { $_.Groups[1].Value } | Sort-Object -Unique
 $lb | Where-Object { -not (Test-Path (Join-Path 'assets\images' $_)) }
 
 # 0 referencias a assets por dominio; solo og:image/og:url quedan absolutos
-(Select-String index.html -Pattern '(href|src)="https://nc-portfolio\.netlify\.app').Count  # 0
-(Select-String index.html -Pattern 'content="https://nc-portfolio\.netlify\.app').Count     # 2
+(Select-String index.html -Pattern '(href|src)="https://ncastorina\.github\.io').Count  # 0
+(Select-String index.html -Pattern 'content="https://ncastorina\.github\.io').Count     # 2
 ```
 
 Y en el navegador (Chrome DevTools MCP o manual):
@@ -96,11 +98,7 @@ Y en el navegador (Chrome DevTools MCP o manual):
 
 ## Pendientes conocidos
 
-- Validar el sitio desplegado (nav, formulario, footer) y después borrar
-  `index.backup-audit.html`.
-- Al mergear el PR #1, alinear `main` local (`git branch -f main origin/main`) y decidir si
-  `v1.0.0` se recrea sobre el commit re-baseado y se pushea: hoy apunta a la historia previa
-  al rebase y no está en el remoto.
+- Validar el sitio desplegado (nav, formulario, footer) en <https://ncastorina.github.io/>.
 - Los 20 "full size" de los lightbox están optimizados (tope 2560 px, ≈ 2.94 MB en total);
   los originales están archivados en un zip fuera del sitio.
 - `disney-1.png` / `disney-2.png` se sirven a 642×760 y el layout pide 866×800: se ven
