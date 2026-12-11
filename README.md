@@ -1,2 +1,76 @@
-# nc-portfolio
-UX UI Designer Portfolio
+# Portfolio — Natalia Castorina
+
+Portfolio one-page de **Natalia Castorina** (UX/UI & AI Product Designer), publicado en
+<https://nc-portfolio.netlify.app>.
+
+Es un sitio **estático**: un único `index.html` con el contenido y una capa de marca
+(bloque `<style>` inline), más un tema Bootstrap 5.1 / Mobirise congelado en `assets/`.
+No hay build, ni `package.json`, ni dependencias que instalar: se edita el HTML y se publica.
+
+## Estructura
+
+```
+index.html                  Contenido + capa de marca (bloque <style> inline)
+index.backup-audit.html     Snapshot previo a la auditoría (borrar al validar el deploy)
+AUDIT-REPORT.md             Hallazgos de la auditoría y estado de remediación
+.audit-ledger.md            Registro de decisiones con evidencia
+AGENTS.md                   Reglas para quien (humano o IA) edite el repo
+DESIGN.md                   Sistema visual: tokens, tipografía, componentes
+assets/
+  bootstrap/ dropdown/ formoid/ smoothscroll/ socicon/ theme/ ytplayer/
+  images/                   20 originales de los lightbox + nana.png (og:image) + favicon.png
+  images/opt/               44 WebP que carga la página (1.94 MB)
+```
+
+## Ver en local
+
+No requiere instalación. Conviene usar un servidor local (no `file://`) para que los
+links del nav funcionen: son del tipo `/#ancla`, que anclan dentro de la misma página.
+
+```bash
+npx serve .
+# o
+python -m http.server 8080
+```
+
+Luego abrir <http://localhost:8080>.
+
+> Los `<link>` de CSS y los `<script>` todavía apuntan a `https://nc-portfolio.netlify.app/...`
+> (se verificó que son idénticos byte a byte a los locales). El preview funciona igual,
+> pero usa el CSS del dominio. Ver "Pendientes" en `AGENTS.md`.
+
+## Publicar
+
+Netlify, subiendo **la carpeta completa**. Es imprescindible incluir `assets/images/opt/`:
+los `<img>` usan rutas relativas y, si se sube solo el `index.html`, las miniaturas dan 404.
+
+| Concepto | Valor |
+|---|---|
+| Peso de la carpeta (sin `.git`) | ≈ 23 MB |
+| Descarga inicial (imágenes + CSS/JS) | ≈ 2.38 MB |
+| Imágenes de la página | 44 WebP · 1.94 MB |
+| Imágenes "ver tamaño completo" | 20 originales · se descargan solo al hacer clic |
+
+## Estado
+
+- Auditoría aplicada por completo (P0, accesibilidad, formulario, rendimiento, P2).
+- Imágenes optimizadas: **44.3 MB → 1.94 MB** (-96 %), sin cambios de layout.
+- Carpeta reducida de 75.2 MB a ≈ 23 MB (se archivaron fuera del sitio los masters
+  originales y el proyecto Mobirise).
+- Único pendiente bloqueado: validar el sitio desplegado y, después, borrar
+  `index.backup-audit.html`.
+
+## Documentación
+
+| Archivo | Para qué |
+|---|---|
+| `AUDIT-REPORT.md` | Qué se encontró y qué se corrigió (histórico) |
+| `.audit-ledger.md` | Decisiones y evidencia de cada fase (histórico) |
+| `AGENTS.md` | Reglas operativas y verificación antes de dar algo por hecho |
+| `DESIGN.md` | Cómo se ve y por qué: tokens y patrones visuales |
+
+## Mobirise
+
+El sitio se generó con Mobirise, pero **Mobirise está retirado**: no se reabre el proyecto
+ni se regenera el sitio. Todos los cambios se hacen a mano sobre `index.html` y su bloque
+`<style>`.
