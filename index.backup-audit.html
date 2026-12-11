@@ -1,0 +1,2366 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1">
+  <link rel="shortcut icon" href="https://nc-portfolio.netlify.app/assets/images/brianna.png" type="image/x-icon">
+  <meta name="description" content="">
+
+
+  <title>N.Castorina Portfolio</title>
+
+  <link rel="stylesheet" href="https://nc-portfolio.netlify.app/assets/bootstrap/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://nc-portfolio.netlify.app/assets/bootstrap/css/bootstrap-grid.min.css">
+  <link rel="stylesheet" href="https://nc-portfolio.netlify.app/assets/bootstrap/css/bootstrap-reboot.min.css">
+
+  <link rel="stylesheet" href="https://nc-portfolio.netlify.app/assets/dropdown/css/style.css">
+  <link rel="stylesheet" href="https://nc-portfolio.netlify.app/assets/socicon/css/styles.css">
+  <link rel="stylesheet" href="https://nc-portfolio.netlify.app/assets/theme/css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Noto+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+  <link rel="preload" as="style" href="https://nc-portfolio.netlify.app/assets/mobirise/css/mbr-additional.css?v=zo10Py">
+  <link rel="stylesheet" href="https://nc-portfolio.netlify.app/assets/mobirise/css/mbr-additional.css?v=zo10Py" type="text/css">
+
+  <style>
+    :root {
+      --nc-surface: #ffffff;
+      --nc-impact-bg: #f3f7fc;
+      --nc-navy: #002A69;
+      --nc-ink: #171717;
+      --nc-body: #2b303c;
+      --nc-muted: #5a6070;
+      --nc-line: #dfe5ee;
+      --nc-radius: 16px;
+    }
+
+    /* Solo 2 tipografias en todo el sitio: Noto Sans en titulos, Inter en copy */
+    body h1,
+    body h2,
+    body h3,
+    body h4,
+    body h5,
+    body h6,
+    body .mbr-section-title,
+    body .mbr-section-subtitle,
+    body .item-title,
+    body .item-subtitle,
+    body .card-title,
+    body .mbr-timeline-title,
+    #nc-case-studies .cs-header h2,
+    #nc-case-studies .cs-header h4,
+    #nc-case-studies .cs-title,
+    #nc-case-studies h5.cs-client {
+      font-family: "Noto Sans", sans-serif !important;
+    }
+
+    body,
+    body p,
+    body a,
+    body li,
+    body span,
+    body label,
+    body input,
+    body textarea,
+    body button,
+    body .mbr-text,
+    body .mbr-fonts-style,
+    #nc-case-studies {
+      font-family: "Inter", sans-serif !important;
+    }
+
+    /* Jerarquia visual unificada con Selected Case Studies */
+    body .mbr-section-title,
+    #article04-1 h1.mbr-section-title {
+      color: var(--nc-navy) !important;
+      font-weight: 700 !important;
+      line-height: 1.15 !important;
+    }
+
+    #form03-4 .mbr-section-title {
+      color: #ffffff !important;
+      text-align: left !important;
+    }
+
+    body .mbr-section-head h5.display-8,
+    #timeline3-12 .mbr-section-subtitle {
+      font-size: 1.05rem !important;
+      font-weight: 600 !important;
+      color: var(--nc-muted) !important;
+    }
+
+    body .item-title,
+    body .item-subtitle,
+    body .card-title,
+    body .mbr-timeline-title,
+    #article04-1 h3.mbr-section-subtitle {
+      color: var(--nc-navy) !important;
+      font-weight: 700 !important;
+      line-height: 1.25 !important;
+    }
+
+    /* Mismo estilo y tamano de lectura en todo el copy del sitio */
+    body p.mbr-text,
+    body .mbr-text,
+    body .indent li,
+    #nc-case-studies .cs-lead {
+      font-size: 0.92rem !important;
+      line-height: 1.5 !important;
+      color: var(--nc-body) !important;
+      font-weight: 400 !important;
+    }
+
+    #form03-4 p.mbr-text {
+      color: rgba(255, 255, 255, 0.92) !important;
+      text-align: left !important;
+    }
+
+    /* Contact Me section clean alignment */
+    #form03-4 .contact-row {
+      align-items: center;
+      row-gap: 2rem;
+    }
+
+    #form03-4 .contact-form-col {
+      padding-right: 2rem;
+    }
+
+    @media (max-width: 991px) {
+      #form03-4 .contact-form-col {
+        padding-right: 12px;
+      }
+    }
+
+    #form03-4 .contact-header {
+      margin-bottom: 1.5rem;
+      text-align: left;
+    }
+
+    #form03-4 .contact-header .mbr-section-title {
+      margin-bottom: 0.5rem !important;
+    }
+
+    #form03-4 .contact-header .mbr-text {
+      margin-bottom: 0 !important;
+    }
+
+    #form03-4 .dragArea.row {
+      margin-left: 0;
+      margin-right: 0;
+    }
+
+    #form03-4 .dragArea.row > [class*="col-"] {
+      padding-left: 0;
+      padding-right: 0;
+    }
+
+    #form03-4 .form-control {
+      border-radius: 12px !important;
+      border: 1px solid rgba(255, 255, 255, 0.25) !important;
+      padding: 0.85rem 1rem !important;
+      font-size: 0.95rem !important;
+      box-shadow: none !important;
+    }
+
+    #form03-4 textarea.form-control {
+      min-height: 130px;
+    }
+
+    #form03-4 .contact-submit-wrap {
+      display: flex;
+      justify-content: flex-start;
+      margin-top: 0.25rem;
+    }
+
+    #form03-4 .contact-submit-wrap .btn {
+      margin: 0 !important;
+      border-radius: 12px !important;
+      padding: 0.8rem 2rem !important;
+    }
+
+    #form03-4 .contact-image-wrap {
+      border-radius: var(--nc-radius);
+      overflow: hidden;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
+    }
+
+    #form03-4 .contact-image-wrap img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Tarjetas con el mismo lenguaje visual limpio de #nc-case-studies */
+    #features04-2 .features4 .item-wrapper,
+    #team2-1y .card-wrapper,
+    #timeline3-12 .timeline-text-wrapper {
+      background: var(--nc-surface) !important;
+      border: 1px solid var(--nc-line) !important;
+      border-radius: var(--nc-radius) !important;
+      box-shadow: 0 8px 24px rgba(0, 42, 105, 0.04) !important;
+      overflow: hidden;
+    }
+
+    #features04-2 .features4 .item-content {
+      padding: 20px 22px 22px !important;
+    }
+
+    #timeline3-12 .timeline-text-wrapper {
+      padding: 22px !important;
+    }
+
+    /* Clean hanging-indent alignment for Experience bullets */
+    #timeline3-12 .timeline-list {
+      list-style: none;
+      padding-left: 0;
+      margin: 0.6rem 0 1.25rem;
+    }
+
+    #timeline3-12 .timeline-list li {
+      position: relative;
+      padding-left: 1.5rem;
+      margin-bottom: 0.45rem;
+      font-size: 0.92rem !important;
+      line-height: 1.5 !important;
+      color: var(--nc-body) !important;
+    }
+
+    #timeline3-12 .timeline-list li::before {
+      content: "🔹";
+      position: absolute;
+      left: 0;
+      top: 0;
+      font-size: 0.78rem;
+      line-height: 1.85;
+    }
+
+    #timeline3-12 .timeline-project-heading {
+      display: block;
+      font-family: "Noto Sans", sans-serif !important;
+      font-weight: 700;
+      font-size: 0.96rem;
+      color: var(--nc-navy);
+      margin-top: 1.1rem;
+      margin-bottom: 0.4rem;
+    }
+
+    #timeline3-12 .timeline-project-heading:first-child {
+      margin-top: 0.75rem;
+    }
+
+    /* Clean 2-column horizontal layout for Education (keeps original bg color) */
+    #content3-1c .edu-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+      margin-top: 2rem;
+    }
+
+    @media (max-width: 768px) {
+      #content3-1c .edu-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    #content3-1c .edu-card {
+      background: var(--nc-surface);
+      border: 1px solid var(--nc-line);
+      border-radius: var(--nc-radius);
+      box-shadow: 0 8px 24px rgba(0, 42, 105, 0.04);
+      padding: 20px;
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      height: 100%;
+    }
+
+    #content3-1c .edu-thumb {
+      width: 68px;
+      height: 68px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--nc-line);
+      flex-shrink: 0;
+    }
+
+    #content3-1c .edu-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    #content3-1c .edu-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    #content3-1c .edu-year {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--nc-muted);
+      margin-bottom: 4px;
+    }
+
+    #content3-1c .edu-title {
+      font-family: "Noto Sans", sans-serif !important;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--nc-navy);
+      margin: 0 0 8px 0;
+    }
+
+    #content3-1c .edu-text {
+      font-size: 0.92rem !important;
+      line-height: 1.5 !important;
+      color: var(--nc-body) !important;
+      margin: 0 0 8px 0;
+    }
+
+    #content3-1c .edu-text:last-child {
+      margin-bottom: 0;
+    }
+
+    #team2-1y .card {
+      background: transparent !important;
+      border: none !important;
+      margin-bottom: 20px;
+    }
+
+    #team2-1y .card-wrapper {
+      padding: 16px 22px !important;
+    }
+
+    body .text-wrapper {
+      opacity: 0;
+      animation: fadeIn 2s forwards;
+    }
+
+    @keyframes fadeIn {
+      to {
+        opacity: 1;
+      }
+    }
+
+    #nc-case-studies {
+      --surface: #ffffff;
+      --impact-bg: #f3f7fc;
+      --navy: #002A69;
+      --ink: #171717;
+      --muted: #5a6070;
+      --line: #dfe5ee;
+      --radius: 16px;
+
+      background-color: var(--surface);
+      color: var(--ink);
+      line-height: 1.5;
+      padding: 72px 24px 96px;
+      width: 100%;
+    }
+
+    #nc-case-studies *,
+    #nc-case-studies *::before,
+    #nc-case-studies *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    #nc-case-studies .cs-container {
+      max-width: 1220px;
+      margin: 0 auto;
+    }
+
+    #nc-case-studies .cs-header {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 48px;
+    }
+
+    #nc-case-studies .cs-header h2 {
+      font-size: clamp(1.9rem, 3.5vw, 2.6rem);
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.15;
+      margin-bottom: 8px;
+    }
+
+    #nc-case-studies .cs-header h4 {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    /* 3 Columns x 2 Rows with Equal Card Heights */
+    #nc-case-studies .cs-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    @media (max-width: 1024px) {
+      #nc-case-studies .cs-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 680px) {
+      #nc-case-studies .cs-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    #nc-case-studies .cs-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      box-shadow: 0 8px 24px rgba(0, 42, 105, 0.04);
+    }
+
+    #nc-case-studies .cs-media {
+      aspect-ratio: 16 / 10;
+      background: #f3f7fc;
+      border-bottom: 1px solid var(--line);
+      border-radius: var(--radius) var(--radius) 0 0;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    #nc-case-studies .cs-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    #nc-case-studies .cs-body {
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      flex: 1;
+    }
+
+    /* Fixed Top Header (Client + Title + Lead) */
+    #nc-case-studies .cs-card-head {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-height: 126px;
+      flex-shrink: 0;
+    }
+
+    #nc-case-studies h5.cs-client {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    #nc-case-studies .cs-title {
+      font-size: 1.28rem;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.25;
+    }
+
+    #nc-case-studies .cs-lead {
+      font-size: 0.92rem;
+      color: var(--muted);
+      line-height: 1.48;
+    }
+
+    /* Fixed-height Scroll Area from Impact down to Result */
+    #nc-case-studies .cs-details-box {
+      border-top: 1px solid var(--line);
+      padding-top: 14px;
+      height: 360px;
+      overflow-y: auto;
+      padding-right: 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      font-size: 0.86rem;
+    }
+
+    #nc-case-studies .cs-details-box::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    #nc-case-studies .cs-details-box::-webkit-scrollbar-track {
+      background: var(--surface);
+    }
+
+    #nc-case-studies .cs-details-box::-webkit-scrollbar-thumb {
+      background: #c8d2e3;
+      border-radius: 999px;
+    }
+
+    /* Impact Box — No Gray Border */
+    #nc-case-studies .cs-impact-box {
+      background: var(--impact-bg);
+      border: none;
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.84rem;
+      color: var(--ink);
+      flex-shrink: 0;
+    }
+
+    #nc-case-studies .cs-impact-box strong {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--navy);
+      margin-bottom: 3px;
+    }
+
+    #nc-case-studies .cs-block-label {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+
+    #nc-case-studies .cs-block p,
+    #nc-case-studies .cs-result-box p {
+      font-size: 0.84rem !important;
+      color: #2b303c !important;
+      line-height: 1.5 !important;
+    }
+
+    #nc-case-studies .cs-decisions {
+      display: grid;
+      gap: 8px;
+    }
+
+    #nc-case-studies .cs-decision-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+
+    /* White Background + Blue Border Icon */
+    #nc-case-studies .cs-step-icon {
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1.5px solid var(--navy);
+      color: var(--navy);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.72rem;
+      font-weight: 700;
+      line-height: 1;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    #nc-case-studies .cs-decision-text strong {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--navy);
+      margin-bottom: 2px;
+    }
+
+    #nc-case-studies .cs-decision-text span {
+      display: block;
+      font-size: 0.82rem;
+      color: #2b303c;
+      line-height: 1.42;
+    }
+
+    #nc-case-studies .cs-iter {
+      display: grid;
+      gap: 8px;
+    }
+
+    #nc-case-studies .cs-iter-box {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.82rem;
+      line-height: 1.45;
+      color: #2b303c;
+    }
+
+    #nc-case-studies .cs-iter-box strong {
+      display: block;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--navy);
+      margin-bottom: 3px;
+    }
+
+    #nc-case-studies .cs-result-box {
+      border-top: 1px dashed var(--line);
+      padding-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+  </style>
+  <script>
+    const links = [...document.querySelectorAll(".cid-uCOUH5oJxw .navbar-nav .nav-link")];
+    const setActive = (el) => {
+      links.forEach((a) => a.classList.remove("active"));
+      if (el) el.classList.add("active");
+    };
+
+    links.forEach((a) => a.addEventListener("click", () => setActive(a)));
+
+    addEventListener("scroll", () => {
+      const pos = scrollY + 150;
+      const current = links.findLast((a) => {
+        const sec = document.getElementById(a.hash.slice(1));
+        return sec && sec.offsetTop <= pos;
+      });
+      if (current) setActive(current);
+    });
+  </script>
+
+</head>
+
+
+
+
+<body>
+
+  <section data-bs-version="5.1" class="menu menu2 cid-uCOUH5oJxw" once="menu" id="menu02-6">
+
+
+    <nav class="navbar navbar-dropdown navbar-fixed-top navbar-expand-lg">
+      <div class="container">
+        <div class="navbar-brand">
+          <span class="navbar-logo">
+            <a href="https://nc-portfolio.netlify.app">
+              <img src="https://nc-portfolio.netlify.app/assets/images/brianna.png" alt="poodle logo" style="height: 3rem;">
+            </a>
+          </span>
+          <span class="navbar-caption-wrap"><a class="navbar-caption text-black display-4"
+              href="https://nc-portfolio.netlify.app">N.Castorina</a></span>
+        </div>
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-bs-toggle="collapse"
+          data-target="#navbarSupportedContent" data-bs-target="#navbarSupportedContent"
+          aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-label="Toggle navigation">
+          <div class="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+          <ul class="navbar-nav nav-dropdown" data-app-modern-menu="true">
+            <li class="nav-item">
+              <a class="nav-link link text-black display-4" href="/#article04-1">About</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link link text-black display-4" href="/#features04-2" aria-expanded="false">Work</a>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link link text-black display-4" href="/#timeline3-12">Experience</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link link text-black display-4" href="/#content3-1c">Education</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link link text-black display-4" href="/#team2-1y">Testimonials</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link link text-black display-4" href="/#form03-4">Contact</a>
+            </li>
+          </ul>
+
+
+        </div>
+      </div>
+    </nav>
+
+  </section>
+
+<section data-bs-version="5.1" class="start article4 cid-uCOTuNZmQp pb-md-4" id="article04-1">
+  <style>
+    @media (max-width: 991.98px) {
+      #article04-1 .nc-hero-text-col {
+        order: 2 !important;
+        text-align: center !important;
+      }
+      #article04-1 .nc-hero-text-col .text-wrapper {
+        text-align: center !important;
+      }
+      #article04-1 .nc-hero-text-col .mbr-section-btn {
+        justify-content: center !important;
+      }
+      #article04-1 .nc-hero-img-col {
+        order: 1 !important;
+        flex: 0 0 auto !important;
+        margin: 0 auto !important;
+      }
+      #article04-1 .nc-hero-img-col img {
+        width: 140px !important;
+        height: 140px !important;
+        border-radius: 50% !important;
+        object-fit: cover !important;
+        object-position: 50% 18% !important;
+      }
+    }
+  </style>
+
+  <div class="mbr-overlay" style="opacity: 0.1; background-color: rgb(250, 250, 250);"></div>
+
+  <div class="container">
+    <div class="row justify-content-center" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 24px;">
+
+      <div class="col-12 col-md-12 col-lg-7 text-start text-lg-center nc-hero-text-col" style="order: 1; flex: 1 1 320px; min-width: 0;">
+        <div class="text-wrapper text-start text-lg-center" style="max-width: 580px; margin: 0 auto;">
+          <h1 class="mbr-section-title mbr-fonts-style mb-3 display-2">
+            <strong>Hi!, I'm Natalia Castorina </strong>
+          </h1>
+          <div>
+            <p class="mbr-text mbr-fonts-style mb-3 display-7">
+              <strong>UX | UI &amp; AI Product Designer</strong> based in Buenos Aires, Argentina with experience designing enterprise applications, financial products, AI-powered tools, and accessible digital experiences. Skilled in UX research, information architecture, interaction design, prototyping, and design systems. Experienced in translating complex financial data, operational requirements, and AI capabilities into structured workflows and user interfaces.
+            </p>
+          </div>
+
+          <div class="mbr-section-btn d-flex justify-content-start justify-content-lg-center">
+            <a class="btn btn-lg btn-success-outline display-7" target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/in/natalia-castorina/">+ Linkedin</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-12 col-md-12 col-lg-4 image-wrapper nc-hero-img-col" style="order: 2; flex: 0 1 230px; min-width: 0; margin: 0 auto;">
+        <img
+          src="https://nc-portfolio.netlify.app/assets/images/nana.png"
+          alt="Natalia Castorina Designer"
+          style="border: 1px solid #000; width: 230px; height: 520px; border-radius: 9999px; object-fit: cover; display: block; margin: 0 auto;"
+        >
+      </div>
+
+    </div>
+
+    <div class="pt-4">
+      <div class="row g-3" style="flex-direction: row;">
+        <div class="col-12 col-md-4">
+          <div class="item-wrapper" style="border: 1px solid #dfe5ee; border-radius: 32px; padding: 24px; margin: 0;">
+            <div class="item-content" style="padding: 0; margin: 0;">
+              <h5 class="item-title mbr-fonts-style mb-1 display-7"><strong>Generative AI</strong></h5>
+              <p class="mbr-text mbr-fonts-style mb-0 display-7">Assistants and tools designed around real users.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-md-4">
+          <div class="item-wrapper" style="border: 1px solid #dfe5ee; border-radius: 32px; padding: 24px; margin: 0;">
+            <div class="item-content" style="padding: 0; margin: 0;">
+              <h5 class="item-title mbr-fonts-style mb-1 display-7"><strong>Design systems</strong></h5>
+              <p class="mbr-text mbr-fonts-style mb-0 display-7">Tokens, components and governance that scale.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-md-4">
+          <div class="item-wrapper" style="border: 1px solid #dfe5ee; border-radius: 32px; padding: 24px; margin: 0;">
+            <div class="item-content" style="padding: 0; margin: 0;">
+              <h5 class="item-title mbr-fonts-style mb-1 display-7"><strong>Accessibility</strong></h5>
+              <p class="mbr-text mbr-fonts-style mb-0 display-7">WCAG-led design and testing in every project.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+  <section class="cid-uCOTJPY4ZZ" data-bs-version="5.1" id="features04-2">
+
+    <section id="nc-case-studies" aria-labelledby="cs-heading">
+      <div class="cs-container content-head">
+        <div class="mbr-section-head mb-5">
+          <h4 id="cs-heading" class="mbr-section-title mbr-fonts-style align-center mb-0 display-2 data-mdb-animation-delay">
+            <strong>Selected Case Studies</strong>
+          </h4>
+          <h5 class="text-center display-8 pt-2">Enterprise UX, AI &amp; Design Systems</h5>
+        </div>
+
+        <div class="cs-grid">
+
+          <!-- 1: Disney — Cost & Health Platform -->
+          <article class="cs-card">
+            <div class="cs-media">
+              <!mg
+                src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='500' viewBox='0 0 800 500'%3E%3Crect width='800' height='500' fill='%23f3f7fc'/%3E%3Crect x='48' y='44' width='704' height='412' rx='16' fill='%23ffffff' stroke='%23dfe5ee' stroke-width='2'/%3E%3Crect x='76' y='74' width='190' height='20' rx='6' fill='%23002A69'/%3E%3Crect x='512' y='74' width='98' height='20' rx='6' fill='%23e8eff8'/%3E%3Crect x='622' y='74' width='98' height='20' rx='6' fill='%23e8eff8'/%3E%3Crect x='76' y='118' width='204' height='108' rx='10' fill='%23f3f7fc' stroke='%23dfe5ee'/%3E%3Crect x='94' y='138' width='84' height='12' rx='4' fill='%23002A69' opacity='0.25'/%3E%3Crect x='94' y='162' width='130' height='24' rx='6' fill='%23002A69'/%3E%3Crect x='298' y='118' width='204' height='108' rx='10' fill='%23f3f7fc' stroke='%23dfe5ee'/%3E%3Crect x='316' y='138' width='84' height='12' rx='4' fill='%23002A69' opacity='0.25'/%3E%3Crect x='316' y='162' width='110' height='24' rx='6' fill='%23002A69' opacity='0.75'/%3E%3Crect x='520' y='118' width='200' height='108' rx='10' fill='%23f3f7fc' stroke='%23dfe5ee'/%3E%3Crect x='538' y='138' width='84' height='12' rx='4' fill='%23002A69' opacity='0.25'/%3E%3Crect x='538' y='162' width='120' height='24' rx='6' fill='%23002A69' opacity='0.5'/%3E%3Crect x='76' y='246' width='644' height='178' rx='12' fill='%23f3f7fc' stroke='%23dfe5ee'/%3E%3Cpolyline points='108,384 210,342 312,358 414,302 516,318 618,278 688,292' fill='none' stroke='%23002A69' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"
+                alt="Disney Cost &amp; Health Platform placeholder"
+              />
+              <img src="https://nc-portfolio.netlify.app/assets/images/project-1.jpg" alt="Cost & Health Platform" width="800">
+            </div>
+            <div class="cs-body">
+              <div class="cs-card-head">
+                <h5 class="cs-client">Disney</h5>
+                <h3 class="cs-title">Disney Cost &amp; Health Platform</h3>
+                <p class="cs-lead">One operations dashboard for engineering and FinOps teams.</p>
+              </div>
+
+              <div class="cs-details-box">
+                <div class="cs-impact-box">
+                  <strong>Impact</strong>
+                  Reduced infrastructure troubleshooting time and improved visibility into cloud spending and cost ownership.
+                </div>
+                <div class="cs-block">
+                  <span class="cs-block-label">Outcome</span>
+                  <p>A unified dashboard connecting infrastructure health, pipeline performance, and cloud spending across teams.</p>
+                </div>
+                <div class="cs-block">
+                  <span class="cs-block-label">Problem</span>
+                  <p>Engineering and FinOps teams lacked a unified view of pipeline health, infrastructure performance, and cloud spending, making it difficult to investigate issues and identify where costs originated.</p>
+                </div>
+                <div class="cs-block">
+                  <span class="cs-block-label">Key Design Decisions</span>
+                  <div class="cs-decisions">
+                    <div class="cs-decision-row">
+                      <span class="cs-step-icon">01</span>
+                      <div class="cs-decision-text">
+                        <strong>Unified filtering</strong>
+                        <span>Combined period, group, environment, and domain filters to let teams investigate operational and financial data within the same context.</span>
+                      </div>
+                    </div>
+                    <div class="cs-decision-row">
+                      <span class="cs-step-icon">02</span>
+                      <div class="cs-decision-text">
+                        <strong>Operational monitoring</strong>
+                        <span>Prioritized failing DAGs, runtime trends, and p95 performance to make pipeline health easier to assess.</span>
+                      </div>
+                    </div>
+                    <div class="cs-decision-row">
+                      <span class="cs-step-icon">03</span>
+                      <div class="cs-decision-text">
+                        <strong>Connecting performance with cost</strong>
+                        <span>Positioned compute metrics alongside cloud spending and automated cost recommendations to give teams a more complete view of infrastructure usage.</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="cs-iter">
+                  <div class="cs-iter-box">
+                    <strong>What didn’t work</strong>
+                    Too much information competing for attention. The initial dashboard direction exposed too many operational and financial metrics at once, making it difficult to identify the information requiring attention.
+                  </div>
+                  <div class="cs-iter-box">
+                    <strong>What changed</strong>
+                    Prioritized pipeline health and failing DAGs, while keeping detailed performance and cost information accessible through filters and supporting views.
+                  </div>
+                </div>
+                <div class="cs-result-box">
+                  <span class="cs-block-label">Result</span>
+                  <p>The dashboard brought infrastructure health, pipeline performance, and cloud spending into a single experience. Engineering and FinOps teams could monitor failing DAGs, compare performance trends, and review cost allocation without navigating multiple reporting sources.</p>
+                  <p>The design established a clearer foundation for operational monitoring, infrastructure troubleshooting, and cloud cost accountability.</p>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 2: BECU — Generative Operational Chatbot -->
+          <article class="cs-card">
+            <div class="cs-media">
+              <!img
+                src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='500' viewBox='0 0 800 500'%3E%3Crect width='800' height='500' fill='%23f3f7fc'/%3E%3Crect x='48' y='44' width='704' height='412' rx='16' fill='%23ffffff' stroke='%23dfe5ee' stroke-width='2'/%3E%3Crect x='76' y='74' width='404' height='352' rx='12' fill='%23f3f7fc' stroke='%23dfe5ee'/%3E%3Crect x='104' y='106' width='180' height='18' rx='6' fill='%23002A69'/%3E%3Crect x='104' y='144' width='348' height='80' rx='10' fill='%23ffffff' stroke='%23dfe5ee'/%3E%3Crect x='104' y='242' width='348' height='152' rx='10' fill='%23ffffff' stroke='%23dfe5ee'/%3E%3Crect x='500' y='74' width='224' height='352' rx='12' fill='%23f3f7fc' stroke='%23002A69' stroke-width='1.5'/%3E%3Crect x='520' y='98' width='120' height='14' rx='5' fill='%23002A69'/%3E%3Crect x='520' y='128' width='184' height='44' rx='8' fill='%23ffffff' stroke='%23dfe5ee'/%3E%3Crect x='548' y='186' width='156' height='36' rx='8' fill='%23002A69'/%3E%3Crect x='520' y='238' width='184' height='52' rx='8' fill='%23ffffff' stroke='%23dfe5ee'/%3E%3Crect x='520' y='366' width='184' height='38' rx='999' fill='%23ffffff' stroke='%23002A69'/%3E%3C/svg%3E"
+                alt="BECU: Generative Operational Chatbot placeholder"
+              />
+              <img src="https://nc-portfolio.netlify.app/assets/images/project-2.jpg" alt="BECU: Generative Operational Chatbot" width="800">
+            </div>
+            <div class="cs-body">
+              <div class="cs-card-head">
+                <h5 class="cs-client">BECU</h5>
+                <h3 class="cs-title">BECU: Generative Operational Chatbot</h3>
+                <p class="cs-lead">An in-app AI assistant that helps members complete routine banking tasks.</p>
+              </div>
+
+              <div class="cs-details-box">
+                <div class="cs-impact-box">
+                  <strong>Impact</strong>
+                  Fewer routine support inquiries and higher preset task completion, with a clear path to human assistance.
+                </div>
+                <div class="cs-block">
+                  <span class="cs-block-label">Outcome</span>
+                  <p>A self-service experience that helps members resolve routine inquiries while preserving access to human support when needed.</p>
+                </div>
+                <div class="cs-block">
+                  <span class="cs-block-label">Problem</span>
+                  <p>Routine member inquiries were routed to live agents, increasing support costs and wait times. Existing self-service tools offered limited guidance, while agent handoffs often lacked conversation context.</p>
+                </div>
+                <div class="cs-block">
+                  <span class="cs-block-label">Key Design Decisions</span>
+                  <div class="cs-decisions">
+                    <div class="cs-decision-row">
+                      <span class="cs-step-icon">01</span>
+                      <div class="cs-decision-text">
+                        <strong>Persistent in-app assistant</strong>
+                        <span>Designed a side-panel assistant available throughout the application, allowing members to access support without interrupting their current workflow.</span>
+                      </div>
+                    </div>
+                    <div class="cs-decision-row">
+                      <span class="cs-step-icon">02</span>
+                      <div class="cs-decision-text">
+                        <strong>Guided task interactions</strong>
+                        <span>Introduced preset-driven flows for frequent member tasks, reducing reliance on open-ended prompts and helping members understand what the assistant could handle.</span>
+                      </div>
+                    </div>
+                    <div class="cs-decision-row">
+                      <span class="cs-step-icon">03</span>
+                      <div class="cs-decision-text">
+                        <strong>Context-aware human handoffs</strong>
+                        <span>Designed intelligent fallbacks and contextual agent handoffs that preserved conversation history, alongside feedback controls to capture interaction quality.</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="cs-iter">
+                  <div class="cs-iter-box">
+                    <strong>What didn’t work</strong>
+                    Open-ended conversations offered too little guidance. Relying on members to formulate their own questions made it harder to understand what the assistant could help with and how to get started.
+                  </div>
+                  <div class="cs-iter-box">
+                    <strong>What changed</strong>
+                    Introduced preset task flows and clearer fallback interactions to guide members toward supported actions while maintaining access to a human agent.
+                  </div>
+                </div>
+                <div class="cs-result-box">
+                  <span class="cs-block-label">Result</span>
+                  <p>The design brought guided self-service and human support into a single in-app experience. Members could start common tasks through predefined interactions, receive assistance when requests needed clarification, and transition to a live agent without losing conversation context.</p>
+                  <p>The experience established a clearer path between automated assistance and human support, addressing both task completion and continuity across support interactions.</p>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 3: Diligent — Navigation Redesign -->
+          <article class="cs-card">
+            <div class="cs-media">
+              <!img
+                src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='500' viewBox='0 0 800 500'%3E%3Crect width='800' height='500' fill='%23f3f7fc'/%3E%3Crect x='48' y='44' width='704' height='412' rx='16' fill='%23ffffff' stroke='%23dfe5ee' stroke-width='2'/%3E%3Crect x='76' y='74' width='648' height='48' rx='10' fill='%23f3f7fc' stroke='%23dfe5ee'/%3E%3Crect x='96' y='88' width='130' height='20' rx='6' fill='%23002A69'/%3E%3Crect x='242' y='88' width='110' height='20' rx='6' fill='%23ffffff' stroke='%23002A69'/%3E%3Crect x='606' y='88' width='98' height='20' rx='999' fill='%23002A69'/%3E%3Crect x='76' y='142' width='220' height='284' rx='12' fill='%23f3f7fc' stroke='%23dfe5ee'/%3E%3Crect x='98' y='168' width='150' height='14' rx='4' fill='%23002A69'/%3E%3Crect x='98' y='198' width='176' height='12' rx='4' fill='%23002A69' opacity='0.25'/%3E%3Crect x='98' y='224' width='140' height='12' rx='4' fill='%23002A69' opacity='0.25'/%3E%3Crect x='98' y='250' width='164' height='12' rx='4' fill='%23002A69' opacity='0.25'/%3E%3Crect x='316' y='142' width='408' height='284' rx='12' fill='%23f3f7fc' stroke='%23dfe5ee'/%3E%3Crect x='344' y='170' width='180' height='18' rx='6' fill='%23002A69'/%3E%3Crect x='344' y='206' width='352' height='84' rx='10' fill='%23ffffff' stroke='%23002A69' stroke-width='1.5'/%3E%3Crect x='344' y='306' width='352' height='92' rx='10' fill='%23ffffff' stroke='%23dfe5ee'/%3E%3C/svg%3E"
+                alt="Diligent: Navigation Redesign placeholder"
+              />
+              <img src="https://nc-portfolio.netlify.app/assets/images/d-example.jpg" alt="Diligent" width="800">
+
+            </div>
+            <div class="cs-body">
+              <div class="cs-card-head">
+                <h5 class="cs-client">Diligent</h5>
+                <h3 class="cs-title">Diligent: Navigation Redesign</h3>
+                <p class="cs-lead">Simpler desktop and mobile navigation built on reusable components.</p>
+              </div>
+
+              <div class="cs-details-box">
+                <div class="cs-impact-box">
+                  <strong>Impact</strong>
+                  Improved visibility of product updates and new functionality.
+                </div>
+                <div class="cs-block">
+                  <span class="cs-block-label">Outcome</span>
+                  <p>A more consistent navigation experience that helps users move between applications and organizations while making product updates easier to discover.</p>
+                </div>
+                <div class="cs-block">
+                  <span class="cs-block-label">Problem</span>
+                  <p>Navigation was cluttered and difficult to use across products. Users struggled to switch between applications and organizations, while new features and product updates often went unnoticed.</p>
+                </div>
+                <div class="cs-block">
+                  <span class="cs-block-label">Key Design Decisions</span>
+                  <div class="cs-decisions">
+                    <div class="cs-decision-row">
+                      <span class="cs-step-icon">01</span>
+                      <div class="cs-decision-text">
+                        <strong>Application and organization switchers</strong>
+                        <span>Introduced dedicated app and organization switchers, making it easier for users to move between products and manage their working context.</span>
+                      </div>
+                    </div>
+                    <div class="cs-decision-row">
+                      <span class="cs-step-icon">02</span>
+                      <div class="cs-decision-text">
+                        <strong>Simplified information architecture</strong>
+                        <span>Restructured desktop and mobile navigation to make key destinations and account options easier to find.</span>
+                      </div>
+                    </div>
+                    <div class="cs-decision-row">
+                      <span class="cs-step-icon">03</span>
+                      <div class="cs-decision-text">
+                        <strong>Product update discoverability</strong>
+                        <span>Introduced a News feature within the application to surface product updates and newly released functionality.</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="cs-iter">
+                  <div class="cs-iter-box">
+                    <strong>What didn’t work</strong>
+                    Navigation and product updates competed for visibility. The existing navigation structure made it difficult to move between products, while product announcements lacked a clear place within the application.
+                  </div>
+                  <div class="cs-iter-box">
+                    <strong>What changed</strong>
+                    Separated application and organization switching into dedicated navigation elements and introduced a News feature to give product updates a more visible place.
+                  </div>
+                </div>
+                <div class="cs-result-box">
+                  <span class="cs-block-label">Result</span>
+                  <p>The redesign established a more consistent navigation experience across desktop and mobile. Dedicated application and organization switchers simplified movement between products, while reusable components maintained alignment with the existing design system.</p>
+                  <p>The addition of the News feature created a dedicated space for product updates, making new functionality easier to discover.</p>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 4: Orum — Design System Audit & Rebuild -->
+          <article class="cs-card">
+            <div class="cs-media">
+              <!img
+                src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='500' viewBox='0 0 800 500'%3E%3Crect width='800' height='500' fill='%23f3f7fc'/%3E%3Crect x='48' y='44' width='704' height='412' rx='16' fill='%23ffffff' stroke='%23dfe5ee' stroke-width='2'/%3E%3Crect x='76' y='74' width='180' height='352' rx='12' fill='%23f3f7fc' stroke='%23dfe5ee'/%3E%3Crect x='98' y='98' width='120' height='16' rx='5' fill='%23002A69'/%3E%3Crect x='98' y='134' width='136' height='12' rx='4' fill='%23002A69' opacity='0.25'/%3E%3Crect x='98' y='162' width='110' height='12' rx='4' fill='%23002A69' opacity='0.25'/%3E%3Crect x='98' y='190' width='128' height='12' rx='4' fill='%23002A69' opacity='0.25'/%3E%3Crect x='280' y='74' width='210' height='164' rx='12' fill='%23f3f7fc' stroke='%23dfe5ee'/%3E%3Ccircle cx='326' cy='124' r='22' fill='%23002A69'/%3E%3Ccircle cx='382' cy='124' r='22' fill='%23ffffff' stroke='%23002A69' stroke-width='2'/%3E%3Ccircle cx='438' cy='124' r='22' fill='%23e8eff8'/%3E%3Crect x='304' y='172' width='162' height='36' rx='8' fill='%23002A69'/%3E%3Crect x='510' y='74' width='214' height='164' rx='12' fill='%23f3f7fc' stroke='%23dfe5ee'/%3E%3Crect x='534' y='104' width='166' height='34' rx='8' fill='%23ffffff' stroke='%23002A69'/%3E%3Crect x='534' y='154' width='166' height='34' rx='8' fill='%23ffffff' stroke='%23dfe5ee'/%3E%3Crect x='280' y='258' width='444' height='168' rx='12' fill='%23f3f7fc' stroke='%23dfe5ee'/%3E%3Crect x='308' y='288' width='140' height='16' rx='5' fill='%23002A69'/%3E%3Crect x='308' y='322' width='388' height='74' rx='8' fill='%23ffffff' stroke='%23dfe5ee'/%3E%3C/svg%3E"
+                alt="Orum: Design System Audit &amp; Rebuild placeholder"
+              />
+              <img src="https://nc-portfolio.netlify.app/assets/images/project-4.jpg" alt="Orum" width="800">
+
+            </div>
+            <div class="cs-body">
+              <div class="cs-card-head">
+                <h5 class="cs-client">Orum</h5>
+                <h3 class="cs-title">Orum: Design System Audit &amp; Rebuild</h3>
+                <p class="cs-lead">Auditing and rebuilding the design system of a dialer platform.</p>
+              </div>
+
+              <div class="cs-details-box">
+                <div class="cs-impact-box">
+                  <strong>Impact</strong>
+                  A more consistent and accessible design foundation, reducing discrepancies between design specifications and development.
+                </div>
+                <div class="cs-block">
+                  <span class="cs-block-label">Outcome</span>
+                  <p>A more reliable design system connecting reusable Figma components, design tokens, and Storybook documentation.</p>
+                </div>
+                <div class="cs-block">
+                  <span class="cs-block-label">Problem</span>
+                  <p>Deprecated, broken, and unused components created inconsistent interface behavior. Figma and Storybook were misaligned, leaving design and development teams without a reliable shared reference. Existing components also contained accessibility gaps.</p>
+                </div>
+                <div class="cs-block">
+                  <span class="cs-block-label">Key Design Decisions</span>
+                  <div class="cs-decisions">
+                    <div class="cs-decision-row">
+                      <span class="cs-step-icon">01</span>
+                      <div class="cs-decision-text">
+                        <strong>Component audit and cleanup</strong>
+                        <span>Reviewed existing components against real application use cases to identify inconsistencies, deprecated elements, and accessibility issues.</span>
+                      </div>
+                    </div>
+                    <div class="cs-decision-row">
+                      <span class="cs-step-icon">02</span>
+                      <div class="cs-decision-text">
+                        <strong>Structured design tokens</strong>
+                        <span>Organized design tokens using Token Studio and established reusable Figma components to create a more consistent foundation for future interface work.</span>
+                      </div>
+                    </div>
+                    <div class="cs-decision-row">
+                      <span class="cs-step-icon">03</span>
+                      <div class="cs-decision-text">
+                        <strong>Design-to-development alignment</strong>
+                        <span>Worked with developers to align Figma components with Storybook documentation, improving consistency between design specifications and implemented components.</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="cs-iter">
+                  <div class="cs-iter-box">
+                    <strong>What didn’t work</strong>
+                    Design and development were working from different component references. Figma and Storybook contained inconsistencies, making it difficult to determine which components and behaviors were current and reliable.
+                  </div>
+                  <div class="cs-iter-box">
+                    <strong>What changed</strong>
+                    Reviewed and aligned component definitions, tokens, and Storybook documentation to establish a more consistent reference for design and implementation.
+                  </div>
+                </div>
+                <div class="cs-result-box">
+                  <span class="cs-block-label">Result</span>
+                  <p>The audit established a more organized design system, with structured tokens, reusable Figma components, and closer alignment with Storybook.</p>
+                  <p>The resulting foundation made component specifications easier to maintain, improved consistency between design and development, and provided a clearer basis for addressing accessibility across the application.</p>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 5: Disney — Finance Production Reports -->
+          <article class="cs-card">
+            <div class="cs-media">
+              <!img
+                src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='500' viewBox='0 0 800 500'%3E%3Crect width='800' height='500' fill='%23f3f7fc'/%3E%3Crect x='48' y='44' width='704' height='412' rx='16' fill='%23ffffff' stroke='%23dfe5ee' stroke-width='2'/%3E%3Crect x='76' y='74' width='210' height='20' rx='6' fill='%23002A69'/%3E%3Crect x='584' y='74' width='140' height='28' rx='999' fill='%23002A69'/%3E%3Crect x='76' y='118' width='648' height='48' rx='10' fill='%23f3f7fc' stroke='%23dfe5ee'/%3E%3Crect x='96' y='132' width='110' height='20' rx='6' fill='%23ffffff' stroke='%23002A69'/%3E%3Crect x='218' y='132' width='110' height='20' rx='6' fill='%23ffffff' stroke='%23dfe5ee'/%3E%3Crect x='340' y='132' width='110' height='20' rx='6' fill='%23ffffff' stroke='%23dfe5ee'/%3E%3Crect x='76' y='184' width='648' height='242' rx='12' fill='%23f3f7fc' stroke='%23dfe5ee'/%3E%3Crect x='100' y='210' width='600' height='36' rx='6' fill='%23ffffff'/%3E%3Crect x='100' y='260' width='600' height='36' rx='6' fill='%23ffffff'/%3E%3Crect x='100' y='310' width='600' height='36' rx='6' fill='%23ffffff'/%3E%3Crect x='100' y='360' width='600' height='36' rx='6' fill='%23ffffff'/%3E%3C/svg%3E"
+                alt="Disney: Finance Production Reports placeholder"
+              />
+              <img src="https://nc-portfolio.netlify.app/assets/images/project-5.jpg" alt="Disney" width="800">
+
+            </div>
+            <div class="cs-body">
+              <div class="cs-card-head">
+                <h5 class="cs-client">Disney</h5>
+                <h3 class="cs-title">Disney: Finance Production Reports</h3>
+                <p class="cs-lead">A streamlined reporting workflow for product finance teams.</p>
+              </div>
+
+              <div class="cs-details-box">
+                <div class="cs-impact-box">
+                  <strong>Impact</strong>
+                  Reduced reporting complexity and setup time, with fewer errors for new and existing users.
+                </div>
+                <div class="cs-block">
+                  <span class="cs-block-label">Outcome</span>
+                  <p>A more flexible, self-service reporting experience that helps product finance teams create, customize, and reuse reports.</p>
+                </div>
+                <div class="cs-block">
+                  <span class="cs-block-label">Problem</span>
+                  <p>Complex, multi-step report configuration slowed users down and required significant onboarding. Users repeatedly recreated similar reports because reusable presets were unavailable, while rigid filters made relevant financial data difficult to find.</p>
+                </div>
+                <div class="cs-block">
+                  <span class="cs-block-label">Key Design Decisions</span>
+                  <div class="cs-decisions">
+                    <div class="cs-decision-row">
+                      <span class="cs-step-icon">01</span>
+                      <div class="cs-decision-text">
+                        <strong>Progressive reporting workflow</strong>
+                        <span>Introduced a step-by-step configuration experience to break report creation into manageable stages and make the process easier to follow.</span>
+                      </div>
+                    </div>
+                    <div class="cs-decision-row">
+                      <span class="cs-step-icon">02</span>
+                      <div class="cs-decision-text">
+                        <strong>Reusable filters and presets</strong>
+                        <span>Added customizable search filters and saved presets, allowing users to reuse report configurations instead of starting from scratch.</span>
+                      </div>
+                    </div>
+                    <div class="cs-decision-row">
+                      <span class="cs-step-icon">03</span>
+                      <div class="cs-decision-text">
+                        <strong>Flexible reporting and exports</strong>
+                        <span>Introduced report templates and export options to support recurring reporting needs and the use of data in external tools.</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="cs-iter">
+                  <div class="cs-iter-box">
+                    <strong>What didn’t work</strong>
+                    The original reporting process required too much configuration upfront. Users had to navigate multiple setup steps and repeatedly configure similar reports, creating unnecessary effort for both new and experienced users.
+                  </div>
+                  <div class="cs-iter-box">
+                    <strong>What changed</strong>
+                    Introduced a quick-start dashboard, progressive configuration steps, and reusable presets to simplify report creation and recurring tasks.
+                  </div>
+                </div>
+                <div class="cs-result-box">
+                  <span class="cs-block-label">Result</span>
+                  <p>The redesigned experience provided a more structured approach to report creation, combining guided configuration with reusable presets and customizable filters.</p>
+                  <p>Product finance teams gained a self-service workflow for creating and reusing reports, with export options supporting their reporting needs beyond the application.</p>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 6: Verizon — Investment Dashboard -->
+          <article class="cs-card">
+            <div class="cs-media">
+              <!img
+                src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='500' viewBox='0 0 800 500'%3E%3Crect width='800' height='500' fill='%23f3f7fc'/%3E%3Crect x='48' y='44' width='704' height='412' rx='16' fill='%23ffffff' stroke='%23dfe5ee' stroke-width='2'/%3E%3Crect x='76' y='74' width='146' height='74' rx='10' fill='%23f3f7fc' stroke='%23dfe5ee'/%3E%3Crect x='92' y='92' width='64' height='10' rx='4' fill='%23002A69' opacity='0.3'/%3E%3Crect x='92' y='112' width='96' height='20' rx='5' fill='%23002A69'/%3E%3Crect x='236' y='74' width='146' height='74' rx='10' fill='%23f3f7fc' stroke='%23dfe5ee'/%3E%3Crect x='252' y='92' width='64' height='10' rx='4' fill='%23002A69' opacity='0.3'/%3E%3Crect x='252' y='112' width='96' height='20' rx='5' fill='%23002A69' opacity='0.8'/%3E%3Crect x='396' y='74' width='146' height='74' rx='10' fill='%23f3f7fc' stroke='%23dfe5ee'/%3E%3Crect x='412' y='92' width='64' height='10' rx='4' fill='%23002A69' opacity='0.3'/%3E%3Crect x='412' y='112' width='96' height='20' rx='5' fill='%23002A69' opacity='0.6'/%3E%3Crect x='556' y='74' width='168' height='74' rx='10' fill='%23002A69'/%3E%3Crect x='76' y='168' width='416' height='258' rx='12' fill='%23f3f7fc' stroke='%23dfe5ee'/%3E%3Crect x='110' y='310' width='44' height='90' rx='6' fill='%23002A69' opacity='0.4'/%3E%3Crect x='176' y='270' width='44' height='130' rx='6' fill='%23002A69' opacity='0.65'/%3E%3Crect x='242' y='240' width='44' height='160' rx='6' fill='%23002A69'/%3E%3Crect x='308' y='284' width='44' height='116' rx='6' fill='%23002A69' opacity='0.5'/%3E%3Crect x='374' y='220' width='44' height='180' rx='6' fill='%23002A69'/%3E%3Crect x='512' y='168' width='212' height='258' rx='12' fill='%23f3f7fc' stroke='%23dfe5ee'/%3E%3Crect x='534' y='194' width='110' height='14' rx='5' fill='%23002A69'/%3E%3Crect x='534' y='224' width='168' height='52' rx='8' fill='%23ffffff' stroke='%23dfe5ee'/%3E%3Crect x='534' y='290' width='168' height='52' rx='8' fill='%23ffffff' stroke='%23dfe5ee'/%3E%3Crect x='534' y='356' width='168' height='46' rx='8' fill='%23ffffff' stroke='%23dfe5ee'/%3E%3C/svg%3E"
+                alt="Verizon — Investment Dashboard placeholder"
+              />
+              <img src="https://nc-portfolio.netlify.app/assets/images/project-6.jpg" alt="Verizon" width="800">
+
+            </div>
+            <div class="cs-body">
+              <div class="cs-card-head">
+                <h5 class="cs-client">Verizon</h5>
+                <h3 class="cs-title">Verizon — Investment Dashboard</h3>
+                <p class="cs-lead">A real-time executive view of portfolio performance.</p>
+              </div>
+
+              <div class="cs-details-box">
+                <div class="cs-impact-box">
+                  <strong>Impact</strong>
+                  One decision-making view that significantly reduced the time needed to prepare executive reviews.
+                </div>
+                <div class="cs-block">
+                  <span class="cs-block-label">Outcome</span>
+                  <p>A centralized financial dashboard that helps leadership review investment performance, compare business units, and identify changes in portfolio health.</p>
+                </div>
+                <div class="cs-block">
+                  <span class="cs-block-label">Problem</span>
+                  <p>Financial performance, pipeline status, and initiative health were scattered across spreadsheets and separate reporting sources. Leaders manually consolidated information from multiple business units before each review, while limited filtering made it difficult to investigate investments by year, business unit, or initiative.</p>
+                </div>
+                <div class="cs-block">
+                  <span class="cs-block-label">Key Design Decisions</span>
+                  <div class="cs-decisions">
+                    <div class="cs-decision-row">
+                      <span class="cs-step-icon">01</span>
+                      <div class="cs-decision-text">
+                        <strong>Multi-level filtering</strong>
+                        <span>Designed a filtering framework covering year, tax period, date range, business unit, initiative, and micro-initiative, allowing leaders to narrow portfolio information based on their reporting needs.</span>
+                      </div>
+                    </div>
+                    <div class="cs-decision-row">
+                      <span class="cs-step-icon">02</span>
+                      <div class="cs-decision-text">
+                        <strong>Financial KPI visibility</strong>
+                        <span>Introduced KPI cards for Revenue, Expenses, EBITDA, CAPEX, and Cash Flow, with drill-down views connecting executive summaries to detailed investment performance.</span>
+                      </div>
+                    </div>
+                    <div class="cs-decision-row">
+                      <span class="cs-step-icon">03</span>
+                      <div class="cs-decision-text">
+                        <strong>AI-generated financial insights</strong>
+                        <span>Designed an AI summary panel to surface financial trends, KPI movements, and potential risks, helping leaders identify relevant changes without manually reviewing every metric.</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="cs-iter">
+                  <div class="cs-iter-box">
+                    <strong>What didn’t work</strong>
+                    Financial information was difficult to review at different levels of detail. Relying on scattered spreadsheets made it difficult to move between an overall portfolio view and the financial performance of individual business units and initiatives.
+                  </div>
+                  <div class="cs-iter-box">
+                    <strong>What changed</strong>
+                    Organized the dashboard around executive KPI summaries, multi-level filters, and drill-down views, creating a clearer path from portfolio-level information to detailed investment data.
+                  </div>
+                </div>
+                <div class="cs-result-box">
+                  <span class="cs-block-label">Result</span>
+                  <p>The dashboard brought financial KPIs, initiative performance, and AI-generated insights into a centralized executive reporting experience.</p>
+                  <p>Leadership could review portfolio performance, filter investments by business unit and initiative, and explore detailed financial information without relying on manually consolidated spreadsheets.</p>
+                  <p>The design established a more structured approach to executive reviews and financial investment analysis.</p>
+                </div>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+    <br>
+
+    <!-- PRODUCT HIGHLIGHTS (UX Lead perspective) -->
+    <section data-bs-version="5.1" class="features4 start cid-uCOTJPY4ZZ super-wrapper bg-blue-2 pt-5 pb-4">
+
+
+      <div class="container">
+        <div class="row justify-content-center">
+          <div class="col-12 content-head">
+            <div class="mbr-section-head mb-5">
+              <h4 class="mbr-section-title mbr-fonts-style align-center mb-0 display-2 data-mdb-animation-delay">
+                <strong>Product Highlights</strong>
+              </h4>
+              <h5 class="text-center display-8 pt-2">Redesign &amp; Design System</h5>
+
+
+            </div>
+          </div>
+        </div>
+        <div class="row">
+
+
+          <div class="item features-image col-12 col-md-6 col-lg-4">
+            <div class="item-wrapper iw-2">
+              <div class="item-img">
+                <a target="_blank" href="https://nc-portfolio.netlify.app/assets/images/disney.png">
+                  <img src="https://nc-portfolio.netlify.app/assets/images/disney-1.png" alt="Disney Data Studio">
+                </a>
+
+              </div>
+              <div class="item-content">
+                <h5 class="item-title mbr-fonts-style display-5">
+                  <strong>Disney Data Studio</strong>
+                </h5>
+                <p class="mbr-text mbr-fonts-style display-7">
+                  Editors were scrubbing through hours of footage to locate specific scenes. I designed the core search-to-timeline workflow, pairing natural-language prompt queries with frame-level markers and related clip suggestions so teams can verify and pull exact moments without leaving the player.
+                </p>
+              </div>
+            </div>
+          </div>
+
+
+          <div class="item features-image col-12 col-md-6 col-lg-4">
+            <div class="item-wrapper iw-2">
+              <div class="item-img">
+                <a target="_blank" href="https://nc-portfolio.netlify.app/assets/images/disney-chatbot.png">
+                  <img src="https://nc-portfolio.netlify.app/assets/images/disney-2.png" alt="Disney Generative Chatbot">
+                </a>
+              </div>
+              <div class="item-content">
+                <h5 class="item-title mbr-fonts-style display-5">
+                  <strong>Generative Chatbot</strong>
+                </h5>
+                <p class="mbr-text mbr-fonts-style display-7">
+                  Blank chat inputs left internal users guessing how to phrase repeatable queries. I defined a reusable prompt library pattern with saved templates, inline editing, and parameterized variables so teams can share proven prompts and get predictable outputs across workflows.
+                </p>
+
+              </div>
+            </div>
+          </div>
+
+          <div class="item features-image col-12 col-md-6 col-lg-4">
+            <div class="item-wrapper iw-3">
+              <div class="item-img">
+                <a target="_blank" href="https://nc-portfolio.netlify.app/assets/images/e-chatbot-2.jpg">
+                  <img src="https://nc-portfolio.netlify.app/assets/images/e-chatbot-2.jpg" alt="EarnUp">
+                </a>
+              </div>
+              <div class="item-content">
+                <h5 class="item-title mbr-fonts-style display-5">
+                  <strong>Generative Chatbot</strong>
+                </h5>
+                <p class="mbr-text mbr-fonts-style display-7">
+                  Scoped the conversational model and interaction guardrails for EarnUp’s member assistant. Tested flows with borrowers to balance self-service payment questions against clear escalation paths when an account issue needed human review.
+                </p>
+
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="row">
+
+          <div class="item features-image col-12 col-md-6">
+            <div class="item-wrapper iw-1">
+              <div class="item-img">
+                <a href="https://nc-portfolio.netlify.app/assets/images/taxfix-3.png" target="_blank">
+                  <img src="https://nc-portfolio.netlify.app/assets/images/taxfix-3.png" alt="TaxFix">
+                </a>
+
+              </div>
+              <div class="item-content">
+                <h5 class="item-title mbr-fonts-style display-5">
+                  <strong>TaxFix Redesign</strong>
+                </h5>
+                <p class="mbr-text mbr-fonts-style display-7">
+                  Users were dropping off in dense tax questionnaires where regulatory wording created hesitation. Reworked the step-by-step flow, error recovery, and accessible form patterns based on usability sessions to make multi-step filing easier to complete on the first pass.
+                </p>
+
+              </div>
+
+            </div>
+          </div>
+
+          <div class="item features-image col-12 col-md-6">
+            <div class="item-wrapper iw-2">
+              <div class="item-img">
+                <a target="_blank" href="https://nc-portfolio.netlify.app/assets/images/deloitte-2.jpg">
+                  <img src="https://nc-portfolio.netlify.app/assets/images/deloitte-2.jpg" alt="Deloitte">
+                </a>
+
+              </div>
+              <div class="item-content">
+                <h5 class="item-title mbr-fonts-style display-5">
+                  <strong>Health &amp; Pharma</strong>
+                </h5>
+                <p class="mbr-text mbr-fonts-style display-7">
+                  Led UX direction and information architecture for a clinical research tool. Mapped researcher mental models into structured task flows and validated interactive prototypes within the existing design system and regulatory constraints.
+                </p>
+
+              </div>
+            </div>
+          </div>
+
+
+        </div>
+      </div>
+
+
+
+    </section>
+
+    <!-- RELEVANT EXPERIENCE (UX Lead perspective) -->
+    <section data-bs-version="5.1" class="features4 start cid-uCOTJPY4ZZ bg-blue pt-5 pb-4">
+
+
+
+
+      <div class="container">
+        <div class="row">
+          <div class="row justify-content-center">
+            <div class="col-12 content-head">
+              <div class="mbr-section-head mb-5">
+                <h4 class="mbr-section-title mbr-fonts-style align-center mb-0 display-2 data-mdb-animation-delay">
+                  <strong>Relevant Experience</strong>
+                </h4>
+                <h5 class="text-center display-8 pt-2">Redesign &amp; Design System</h5>
+
+
+              </div>
+            </div>
+          </div>
+          <div class="item features-image col-12 col-md-6 col-lg-4">
+            <div class="item-wrapper">
+              <div class="item-img">
+                <a href="https://nc-portfolio.netlify.app/assets/images/e-app.jpg" target="_blank">
+                  <img src="https://nc-portfolio.netlify.app/assets/images/e-app.jpg" alt="EarnUp">
+                </a>
+
+              </div>
+              <div class="item-content">
+                <h5 class="item-title mbr-fonts-style display-5">
+                  <strong>Financial App</strong>
+                </h5>
+                <p class="mbr-text mbr-fonts-style display-7">
+                  Owned product UX and research for EarnUp’s consumer debt app while building a shared component library across the core product, admin portal, B2B sales demos, and responsive HTML lifecycle emails.
+                </p>
+
+              </div>
+
+            </div>
+          </div>
+          <div class="item features-image col-12 col-md-6 col-lg-4">
+            <div class="item-wrapper">
+              <div class="item-img">
+                <a href="https://nc-portfolio.netlify.app/assets/images/verizon-1-lg.jpg" target="_blank">
+                  <img src="https://nc-portfolio.netlify.app/assets/images/verizon-1.jpg" alt="Verizon">
+                </a>
+
+              </div>
+
+              <div class="item-content">
+                <h5 class="item-title mbr-fonts-style display-5">
+                  <strong>Billing System</strong>
+                </h5>
+                <p class="mbr-text mbr-fonts-style display-7">
+                  Restructured high-density enterprise billing workflows for Verizon. Worked directly with engineering leads and account stakeholders to simplify multi-account reconciliation while staying within legacy backend limits.
+                </p>
+
+              </div>
+            </div>
+          </div>
+
+          <div class="item features-image col-12 col-md-6 col-lg-4">
+            <div class="item-wrapper">
+              <div class="item-img">
+                <a href="https://nc-portfolio.netlify.app/assets/images/verizon-2.jpg" target="_blank">
+                  <img src="https://nc-portfolio.netlify.app/assets/images/verizon-2-th.jpg" alt="Verizon">
+                </a>
+
+              </div>
+
+              <div class="item-content">
+                <h5 class="item-title mbr-fonts-style display-5">
+                  <strong>Billing System UI</strong>
+                </h5>
+                <p class="mbr-text mbr-fonts-style display-7">
+                  Defined the visual hierarchy, table density, and component states for Verizon’s billing UI so operations teams could scan discrepancies faster without breaking brand standards.
+                </p>
+
+              </div>
+            </div>
+          </div>
+
+        </div>
+        <div class="row">
+
+                    <div class="item features-image col-12 col-md-6 col-lg-4">
+            <div class="item-wrapper">
+              <div class="item-img">
+                <a href="https://nc-portfolio.netlify.app/assets/images/gf-statements.jpg" target="_blank">
+                  <img src="https://nc-portfolio.netlify.app/assets/images/gf-statements.jpg" alt="Ghost Financial">
+                </a>
+
+              </div>
+              <div class="item-content">
+                <h5 class="item-title mbr-fonts-style display-5">
+                  <strong>Ghost Kitchen</strong>
+                </h5>
+                <p class="mbr-text mbr-fonts-style display-7">
+                  Designed the 0-to-1 Ghost Financial mobile app for restaurant operators, bringing payroll, corporate cards, insurance, and working-capital loans into a single financial workspace.<br>
+                </p>
+
+              </div>
+            </div>
+          </div>
+
+          <div class="item features-image col-12 col-md-6 col-lg-4">
+            <div class="item-wrapper">
+              <div class="item-img">
+                <a href="https://nc-portfolio.netlify.app/assets/images/naranja-app-2.jpg" target="_blank">
+                  <img src="https://nc-portfolio.netlify.app/assets/images/naranja-app.jpg" alt="Naranja App">
+                </a>
+
+              </div>
+              <div class="item-content">
+                <h5 class="item-title mbr-fonts-style display-5">
+                  <strong>Payment Process</strong>
+                </h5>
+                <p class="mbr-text mbr-fonts-style display-7">
+                  Co-built Naranja’s atomic design system across multiple product squads and redesigned core payment flows using user interviews, A/B experiments, and iterative prototyping.
+                </p>
+
+              </div>
+            </div>
+          </div>
+
+
+
+          <div class="item features-image col-12 col-md-6 col-lg-4">
+            <div class="item-wrapper">
+              <div class="item-img">
+                <img src="https://nc-portfolio.netlify.app/assets/images/sims-4.jpg" alt="Sims 4">
+              </div>
+              <div class="item-content">
+                <h5 class="item-title mbr-fonts-style display-5">
+                  <strong>Marketplace</strong>
+                </h5>
+                <p class="mbr-text mbr-fonts-style display-7">
+                  Designed browsing, pack comparison, and checkout flows for The Sims 4 in-game marketplace, delivering wireframes and interactive prototypes tested for fast catalog discovery.
+                </p>
+
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- OTHER WORK (UX Lead perspective) -->
+      <div class="container">
+        <div class="row justify-content-center">
+          <div class="col-12 content-head">
+            <div class="mbr-section-head mb-5">
+              <h4 class="mbr-section-title mbr-fonts-style align-center mb-0 display-2 data-mdb-animation-delay">
+                <strong>Other Work</strong>
+              </h4>
+              <h5 class="text-center display-8 pt-2">Features &amp; Design</h5>
+
+
+            </div>
+          </div>
+        </div>
+        <div class="row">
+
+          <div class="item features-image col-12 col-md-6">
+            <div class="item-wrapper">
+              <div class="item-img">
+                <a href="https://nc-portfolio.netlify.app/assets/images/scholastic-teachers-2.jpg" target="_blank">
+                  <img src="https://nc-portfolio.netlify.app/assets/images/scholastic-teachers.jpg" alt="img">
+                </a>
+
+              </div>
+              <div class="item-content">
+                <h5 class="item-title mbr-fonts-style display-5">
+                  <strong>Scholastic Teachers</strong>
+                </h5>
+                <p class="mbr-text mbr-fonts-style display-7">
+                  Standardized responsive page templates and reorganized content taxonomy across Scholastic Teachers so educators can filter grade-level classroom materials quickly on mobile and desktop.
+                </p>
+
+              </div>
+
+            </div>
+          </div>
+          <div class="item features-image col-12 col-md-6">
+            <div class="item-wrapper">
+              <div class="item-img">
+                <a href="https://nc-portfolio.netlify.app/assets/images/xup-2.jpg" target="_blank">
+                  <img src="https://nc-portfolio.netlify.app/assets/images/xup.jpg" alt="Xup Payments">
+                </a>
+
+              </div>
+              <div class="item-content">
+                <h5 class="item-title mbr-fonts-style display-5">
+                  <strong>Xup Payments</strong>
+                </h5>
+                <p class="mbr-text mbr-fonts-style display-7">
+                  Designed desktop and mobile flows for XUP Payments’ Servicing and Support Tool, helping financial institution teams resolve merchant and payment issues with fewer handoffs.
+                </p>
+
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="row justify-content-center">
+          <div class="col-12 content-head">
+            <div class="mbr-section-head mb-5 pt-3">
+
+              <h5 class="text-center display-8">Branding + Landings</h5>
+
+
+            </div>
+          </div>
+        </div>
+        <div class="row">
+          <div class="item features-image col-12 col-md-6 col-lg-4">
+            <div class="item-wrapper">
+              <div class="item-img">
+                <a href="https://brand.globant.com" target="_blank">
+                  <img src="https://nc-portfolio.netlify.app/assets/images/book-2.jpg" alt="Globant Brand">
+                </a>
+              </div>
+              <div class="item-content">
+
+                <h5 class="item-title mbr-fonts-style display-5">
+                  <strong>Globant Brand</strong>
+                </h5>
+
+
+                <p class="mbr-text mbr-fonts-style display-7">
+                  Co-created Globant’s brand identity guidelines and visual system, balancing expressive editorial elements with clear rules for global product and marketing teams.
+                </p>
+
+              </div>
+
+            </div>
+          </div>
+          <div class="item features-image col-12 col-md-6 col-lg-4">
+            <div class="item-wrapper">
+              <div class="item-img">
+                <a href="https://nc-portfolio.netlify.app/assets/images/referidos-2.jpg" target="_blank">
+                  <img src="https://nc-portfolio.netlify.app/assets/images/referrals.jpg" alt="Globant Referrals">
+                </a>
+
+              </div>
+              <div class="item-content">
+                <h5 class="item-title mbr-fonts-style display-5">
+                  <strong>Globant Referrals</strong>
+                </h5>
+                <p class="mbr-text mbr-fonts-style display-7">
+                  Internal referral portal designed to simplify candidate submissions and status tracking for employees.
+                </p>
+
+              </div>
+            </div>
+          </div>
+          <div class="item features-image col-12 col-md-6 col-lg-4">
+            <div class="item-wrapper">
+              <div class="item-img">
+                <a href="https://nc-portfolio.netlify.app/assets/images/ms-azure-2.jpg" target="_blank">
+                  <img src="https://nc-portfolio.netlify.app/assets/images/ms-azure.jpg" alt="Microsoft">
+                </a>
+
+              </div>
+              <div class="item-content">
+                <h5 class="item-title mbr-fonts-style display-5">
+                  <strong>MS Azure Landing</strong>
+                </h5>
+                <p class="mbr-text mbr-fonts-style display-7">
+                  Designed landing experiences for the Microsoft Azure Marketplace to structure partner solution discovery and cloud service comparison.<br>
+                </p>
+
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+
+      <div class="container">
+        <div class="row justify-content-center">
+          <div class="col-12 content-head">
+            <div class="mbr-section-head mb-5 pt-3">
+
+              <h5 class="text-center display-8">Email Marketing</h5>
+
+
+            </div>
+          </div>
+        </div>
+        <div class="row">
+          <div class="item features-image col-12 col-md-6 col-lg-4">
+            <div class="item-wrapper">
+              <div class="item-img">
+                <a href="https://nc-portfolio.netlify.app/assets/images/2020-2.jpg" target="_blank">
+                  <img src="https://nc-portfolio.netlify.app/assets/images/2020.jpg" alt="Globant Converge Campaign">
+                </a>
+              </div>
+              <div class="item-content">
+                <h5 class="item-title mbr-fonts-style display-5">
+                  <strong>Globant Converge</strong>
+                </h5>
+                <p class="mbr-text mbr-fonts-style display-7">
+                  Designed and coded responsive HTML email templates and event assets for Globant Converge, tested across major desktop and mobile clients.
+                </p>
+
+              </div>
+
+            </div>
+          </div>
+          <div class="item features-image col-12 col-md-6 col-lg-4">
+            <div class="item-wrapper">
+              <div class="item-img">
+                <a href="https://nc-portfolio.netlify.app/assets/images/women-2.jpg" target="_blank">
+                  <img src="https://nc-portfolio.netlify.app/assets/images/women-at-work.jpg" alt="Women That Build Campaign">
+                </a>
+
+              </div>
+              <div class="item-content">
+                <h5 class="item-title mbr-fonts-style display-5">
+                  <strong>Women That Build</strong>
+                </h5>
+                <p class="mbr-text mbr-fonts-style display-7">
+                  Created modular HTML email templates and visual assets for the Women That Build campaign with consistent hierarchy across viewports.
+                </p>
+
+              </div>
+            </div>
+          </div>
+          <div class="item features-image col-12 col-md-6 col-lg-4">
+            <div class="item-wrapper">
+              <div class="item-img">
+                <a href="https://nc-portfolio.netlify.app/assets/images/google-cloud-2.jpg" target="_blank">
+                  <img src="https://nc-portfolio.netlify.app/assets/images/google-cloud.jpg" alt="Google Cloud Campaign">
+                </a>
+              </div>
+              <div class="item-content">
+                <h5 class="item-title mbr-fonts-style display-5">
+                  <strong>Google Cloud</strong>
+                </h5>
+                <p class="mbr-text mbr-fonts-style display-7">
+                  Designed and coded responsive HTML emails and visual assets for Google Cloud Talk bootcamp registration campaigns.<br>
+                </p>
+
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+      <div class="container">
+        <div class="row justify-content-center">
+          <div class="col-12 content-head">
+            <div class="mbr-section-head mb-5 pt-3">
+
+              <h5 class="text-center display-8">HTML &amp; CSS</h5>
+
+
+            </div>
+          </div>
+        </div>
+        <div class="row">
+          <div class="item features-image col-12 col-md-6 col-lg-4">
+            <div class="item-wrapper">
+              <div class="item-img">
+                <a href="https://nc-portfolio.netlify.app/assets/images/colgate.jpg" target="_blank">
+                  <img src="https://nc-portfolio.netlify.app/assets/images/colgate.jpg" alt="Colgate">
+                </a>
+
+              </div>
+              <div class="item-content">
+                <h5 class="item-title mbr-fonts-style display-5">
+                  <strong>Colgate</strong>
+                </h5>
+                <p class="mbr-text mbr-fonts-style display-7">
+                  Front-end UI implementation in HTML5 and CSS3 using LESS and Git.
+                </p>
+
+              </div>
+
+            </div>
+          </div>
+          <div class="item features-image col-12 col-md-6 col-lg-4">
+            <div class="item-wrapper">
+              <div class="item-img">
+                <a href="https://nc-portfolio.netlify.app/assets/images/wonga-everline.jpg" target="_blank">
+                  <img src="https://nc-portfolio.netlify.app/assets/images/wonga-everline.jpg" alt="Wonga">
+                </a>
+              </div>
+              <div class="item-content">
+                <h5 class="item-title mbr-fonts-style display-5">
+                  <strong>Wonga</strong>
+                </h5>
+                <p class="mbr-text mbr-fonts-style display-7">
+                  Designed page workflows and built production front-end views in HTML5, CSS3, SASS, and Git.
+                </p>
+
+              </div>
+            </div>
+          </div>
+          <div class="item features-image col-12 col-md-6 col-lg-4">
+            <div class="item-wrapper">
+              <div class="item-img">
+                <a href="https://nc-portfolio.netlify.app/assets/images/macro.jpg" target="_blank">
+                  <img src="https://nc-portfolio.netlify.app/assets/images/macro.jpg" alt="Macro">
+                </a>
+              </div>
+              <div class="item-content">
+                <h5 class="item-title mbr-fonts-style display-5">
+                  <strong>Macro</strong>
+                </h5>
+                <p class="mbr-text mbr-fonts-style display-7">
+                  Responsive front-end build across desktop, tablet, and mobile breakpoints using HTML5, SASS, CSS, and Bootstrap 4.<br>
+                </p>
+
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </section>
+
+
+
+  <section data-bs-version="5.1" class="clients3 bg-blue cid-uCOU3Bhd4Z pt-4 pb-4" id="clients03-3">
+
+
+
+
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-12 content-head">
+          <div class="mb-5">
+            <h5 class="mbr-section-title mbr-fonts-style mb-0 display-2">
+              <strong>Clients </strong>
+            </h5>
+          </div>
+        </div>
+      </div>
+
+
+
+      <div class="row">
+        <div class="item features-without-image col-12 col-lg-4">
+          <div class="item-wrapper">
+            <div class="img-wrapper">
+              <img src="https://nc-portfolio.netlify.app/assets/images/becu-logo.png" alt="A Not-for-Profit Credit Union">
+            </div>
+            <div class="card-box align-center">
+
+
+
+
+            </div>
+          </div>
+        </div>
+        <div class="item features-without-image col-12 col-lg-4">
+          <div class="item-wrapper">
+            <div class="img-wrapper">
+              <img src="https://nc-portfolio.netlify.app/assets/images/vz.png" alt="Verizon">
+            </div>
+            <div class="card-box align-center">
+
+
+
+
+            </div>
+          </div>
+        </div>
+        <div class="item features-without-image col-12 col-lg-4">
+          <div class="item-wrapper">
+            <div class="img-wrapper">
+              <img src="https://nc-portfolio.netlify.app/assets/images/deloitte.png" alt="Deloitte">
+            </div>
+            <div class="card-box align-center">
+
+
+
+
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row">
+
+        <div class="item features-without-image col-12 col-lg-4">
+          <div class="item-wrapper">
+            <div class="img-wrapper">
+
+              <img style="width: 90px;" src="https://nc-portfolio.netlify.app/assets/images/disney-logo.png" alt="Disney">
+
+
+            </div>
+            <div class="card-box align-center">
+
+
+
+
+            </div>
+          </div>
+        </div>
+        <div class="item features-without-image col-12 col-lg-4">
+          <div class="item-wrapper">
+            <div class="img-wrapper ea">
+              <img src="https://nc-portfolio.netlify.app/assets/images/electronic-arts.png" alt="Electronic Arts">
+            </div>
+            <div class="card-box align-center">
+
+
+
+
+            </div>
+          </div>
+        </div>
+        <div class="item features-without-image col-12 col-lg-4">
+          <div class="item-wrapper">
+            <div class="img-wrapper">
+              <img src="https://nc-portfolio.netlify.app/assets/images/taxfix.png" alt="TaxFix">
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </section>
+
+
+
+  <section class="timeline3 cid-sFagtaZhXj pt-5 pb-4" id="timeline3-12">
+
+    <div class="mbr-overlay" style="opacity: 0.3; background-color: rgb(250, 250, 250);">
+
+    </div>
+    <div class="container">
+      <div class="mbr-section-head">
+        <h5 class="mbr-section-title mbr-fonts-style mb-0 display-2">
+          <strong>Experience&nbsp;</strong>
+        </h5>
+        <h4 class="mbr-section-subtitle mbr-fonts-style mb-0 mt-2 display-5">I undertook several
+          design jobs through the years.
+        </h4>
+      </div>
+      <div class="timelines-container mt-4">
+        <div class="row timeline-element first-separline mb-5">
+          <div class="timeline-date col-12">
+            <div class="timeline-date-wrapper">
+              <p class="mbr-timeline-date display-7">Present</p>
+            </div>
+          </div>
+          <span class="iconBackground fill p-0"></span>
+          <div class="col-12 col-md-6">
+
+          </div>
+          <div class="col-12 col-md-6">
+            <div class="timeline-text-wrapper">
+              <h4 class="mbr-timeline-title mbr-fonts-style mb-0 display-5"><strong>Improving</strong></h4>
+
+              <span class="timeline-project-heading">BECU — Financial Generative AI Chatbot</span>
+              <ul class="timeline-list">
+                <li>Led UX/UI design of an in-app Generative AI chatbot for financial services.</li>
+                <li>Designed side-panel navigation across departmental interactions.</li>
+                <li>Defined live-agent handoffs, fallback scenarios, and response feedback.</li>
+                <li>Created interactive prototypes, development specifications, and task presets.</li>
+              </ul>
+
+              <span class="timeline-project-heading">Disney — Operational Dashboard</span>
+              <ul class="timeline-list">
+                <li>Designed a centralized dashboard aligning pipeline health, compute performance, and cloud spending views.</li>
+                <li>Developed AWS and Snowflake reporting filters across periods, groups, environments, and domains.</li>
+                <li>Designed DAG monitoring, p95 performance, failure tracking, and cost analytics.</li>
+              </ul>
+
+              <span class="timeline-project-heading">Disney — Internal Generative AI Chatbot</span>
+              <ul class="timeline-list">
+                <li>Designed an internal Generative AI chatbot for financial and reporting teams.</li>
+                <li>Developed search, conversation history, query guidance, and response feedback.</li>
+                <li>Explored Marvel branding, Dark Mode, and AI interaction patterns.</li>
+              </ul>
+
+              <span class="timeline-project-heading">Verizon — Financial Analytics Dashboard</span>
+              <ul class="timeline-list">
+                <li>Designed a financial reporting dashboard integrating KPIs, AI-generated insights, and detailed reports.</li>
+                <li>Defined financial filters, portfolio navigation, and investment performance views for leadership reporting.</li>
+              </ul>
+
+              <span class="timeline-project-heading">Disney — Reporting Workflow</span>
+              <ul class="timeline-list mb-0">
+                <li>Redesigned product finance reporting configuration workflows.</li>
+                <li>Introduced quick-start dashboards, configurable search filters, and saved presets.</li>
+                <li>Designed report templates and data export functionality.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="row timeline-element first-separline mb-5">
+          <div class="timeline-date col-12">
+            <div class="timeline-date-wrapper">
+              <p class="mbr-timeline-date display-7">
+                Oct 2024
+              </p>
+            </div>
+          </div>
+          <span class="iconBackground p-0"></span>
+          <div class="col-12 col-md-6">
+
+          </div>
+          <div class="col-12 col-md-6">
+            <div class="timeline-text-wrapper">
+              <h4 class="mbr-timeline-title mbr-fonts-style mb-0 display-5"><strong>Leniolabs
+                </strong></h4>
+
+              <ul class="timeline-list">
+                <li>Orchestrated end-to-end product design solutions across multiple digital platforms, delivering user-centered experiences aligned with business goals.</li>
+                <li>Created accessible design systems focused on usability and workflow optimization.</li>
+                <li>Collaborated with ICE, Iuvity, Lovisa, and Extensiv to improve digital products and experiences.</li>
+              </ul>
+
+              <span class="timeline-project-heading">EarnUp — Financial Application &amp; AI Chatbot</span>
+              <ul class="timeline-list">
+                <li>Designed product experiences for EarnUp's financial application and AI chatbot.</li>
+                <li>Conducted user research to identify customer needs and inform UX decisions.</li>
+                <li>Developed financial workflows and conversational interactions aligned with product requirements.</li>
+              </ul>
+
+              <span class="timeline-project-heading">Ghost Financial &amp; Taxfix — Financial Products</span>
+              <ul class="timeline-list mb-0">
+                <li>Designed Ghost Financial's website, design system, and kitchen application, addressing customer needs through user-centered design.</li>
+                <li>Delivered high-fidelity prototypes and design flows through iterative client and user feedback.</li>
+                <li>Redesigned Taxfix Berlin's UX/UI, aligning user experience and interface decisions with business objectives.</li>
+                <li>Designed intuitive interfaces for Spring EQ, improving navigation and user interactions.</li>
+                <li>Bridged user experience, technology, and business strategy across diverse digital products and platforms.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="row timeline-element first-separline mb-5">
+          <div class="timeline-date col-12">
+            <div class="timeline-date-wrapper">
+              <p class="mbr-timeline-date display-7">
+                Jan 2022</p>
+            </div>
+          </div>
+          <span class="iconBackground p-0"></span>
+          <div class="col-12 col-md-6">
+
+          </div>
+          <div class="col-12 col-md-6">
+            <div class="timeline-text-wrapper">
+              <h4 class="mbr-timeline-title mbr-fonts-style mb-0 display-5"><strong>Freelance</strong></h4>
+
+              <ul class="timeline-list">
+                <li>Drove strategic product evolution for <strong>XupPayments</strong> by implementing innovative features and enhancing existing product capabilities.</li>
+              </ul>
+
+              <span class="timeline-project-heading">At Rootstrap</span>
+              <ul class="timeline-list mb-0">
+                <li>For the <strong>Clementine</strong> App, executed a comprehensive design system migration, establishing a robust and scalable design infrastructure that streamlined product development and ensured design consistency.</li>
+                <li>Led product design for <strong>Delino</strong> through a rigorous UX audit, systematically identifying critical user experience challenges, analyzing behavioral patterns, uncovering design inconsistencies, and developing targeted recommendations to align design strategy with user needs and business objectives.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+
+        <div class="row timeline-element first-separline mb-5">
+          <div class="timeline-date col-12">
+            <div class="timeline-date-wrapper">
+              <p class="mbr-timeline-date display-7">
+                Sept 2015</p>
+            </div>
+          </div>
+          <span class="iconBackground p-0"></span>
+          <div class="col-12 col-md-6">
+
+          </div>
+          <div class="col-12 col-md-6">
+            <div class="timeline-text-wrapper">
+              <h4 class="mbr-timeline-title mbr-fonts-style mb-0 display-5">
+                <strong>Wunderman Thompson</strong>
+              </h4>
+              <ul class="timeline-list mb-0">
+                <li>Worked with clients like Microsoft &amp; Colgate as a Visual Designer and later implemented those designs in HTML &amp; CSS.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="row timeline-element first-separline mb-5">
+          <div class="timeline-date col-12">
+            <div class="timeline-date-wrapper">
+              <p class="mbr-timeline-date display-7">
+                Jun 2013</p>
+            </div>
+          </div>
+          <span class="iconBackground p-0"></span>
+          <div class="col-12 col-md-6">
+
+          </div>
+          <div class="col-12 col-md-6">
+            <div class="timeline-text-wrapper">
+              <h4 class="mbr-timeline-title mbr-fonts-style mb-0 display-5"><strong>Globant</strong></h4>
+              <ul class="timeline-list mb-0">
+                <li>Worked as a UX / UI Designer at Globant for <strong>8 years</strong> across projects including <strong>Electronic Arts, Verizon, Scholastic, PR Newswire, Naranja, Macro Bank, and Deloitte</strong>.</li>
+                <li>Designed user-centered models, user flows, wireframes, and high-fidelity prototypes, collaborating closely with multidisciplinary UX, product, and engineering teams—and implementing front-end views in HTML, CSS, SASS, and Bootstrap 4.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="row timeline-element first-separline mb-5">
+          <div class="timeline-date col-12">
+            <div class="timeline-date-wrapper">
+              <p class="mbr-timeline-date display-7">
+                Sept 2009
+              </p>
+            </div>
+          </div>
+          <span class="iconBackground p-0"></span>
+          <div class="col-12 col-md-6">
+
+          </div>
+          <div class="col-12 col-md-6">
+            <div class="timeline-text-wrapper">
+              <h4 class="mbr-timeline-title mbr-fonts-style mb-0 display-5">
+                <strong>Deltek ( HRSMART)</strong>
+              </h4>
+              <ul class="timeline-list mb-0">
+                <li>Worked at Deltek (Dallas, Texas) for 4 years, reporting directly to the Dallas office and leading visual design across their human resources application from concept to final implementation.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+
+      </div>
+    </div>
+  </section>
+
+
+
+
+
+  <section class="content3 cid-sFaNFGfot5" id="content3-1c">
+    <div class="container">
+      <div class="mbr-section-head">
+        <h4 class="mbr-section-title mbr-fonts-style align-center mb-0 display-2">
+          <strong>Education</strong>
+        </h4>
+      </div>
+
+      <div class="edu-grid">
+        <article class="edu-card">
+          <div class="edu-thumb">
+            <img src="https://nc-portfolio.netlify.app/assets/images/pencil.jpg" alt="User Experience">
+          </div>
+          <div class="edu-body">
+            <span class="edu-year">2026, 2024 &amp; 2019</span>
+            <h5 class="edu-title">User Experience</h5>
+            <p class="edu-text">Learned how to design and build AI agents with <a href="https://patriciareiners.de/" class="text-primary" target="_blank"><strong>Patricia Reiners</strong></a>.</p>
+            <p class="edu-text">Completed a <strong>Design Systems</strong> course at <a href="https://www.espacioux.com/" class="text-primary" target="_blank"><strong>Espacio UX</strong></a> focused on building, documenting, and scaling design systems.</p>
+            <p class="edu-text">Joined <a href="https://ar.linkedin.com/company/somosuxlabs" class="text-primary" target="_blank"><strong>UX Labs</strong></a> at Buenos Aires University, plus UX specializations at Digital House and Udemy.</p>
+          </div>
+        </article>
+
+        <article class="edu-card">
+          <div class="edu-thumb">
+            <img src="https://nc-portfolio.netlify.app/assets/images/birds.jpg" alt="Accessibility">
+          </div>
+          <div class="edu-body">
+            <span class="edu-year">2018 – 2020</span>
+            <h5 class="edu-title">Accessibility</h5>
+            <p class="edu-text">Completed a Web Accessibility (WCAG) course at <a href="https://www.digitalhouse.com" class="text-primary" target="_blank"><strong>Digital House</strong></a>.</p>
+          </div>
+        </article>
+
+        <article class="edu-card">
+          <div class="edu-thumb">
+            <img src="https://nc-portfolio.netlify.app/assets/images/audience.jpg" alt="Email Marketing">
+          </div>
+          <div class="edu-body">
+            <span class="edu-year">2020</span>
+            <h5 class="edu-title">Email Marketing</h5>
+            <p class="edu-text">Completed <a href="https://trailhead.salesforce.com/es-MX/content/learn/modules/mrkt_cloud_basics?utm_campaign=13515883882&amp;utm_content=125227478522&amp;utm_medium=paid&amp;utm_source=google_sem" class="text-primary" target="_blank"><strong>Salesforce Marketing Cloud</strong></a> email training.</p>
+          </div>
+        </article>
+
+        <article class="edu-card">
+          <div class="edu-thumb">
+            <img src="https://nc-portfolio.netlify.app/assets/images/desktop.jpg" alt="Design">
+          </div>
+          <div class="edu-body">
+            <span class="edu-year">2006 &amp; 2020</span>
+            <h5 class="edu-title">Design</h5>
+            <p class="edu-text">Studied design at <a href="http://www.abm.edu.ar/" class="text-primary" target="_blank"><strong>ABM Institute</strong></a> and <a href="https://www.digitalhouse.com" class="text-primary" target="_blank"><strong>Digital House</strong></a>.</p>
+          </div>
+        </article>
+
+        <article class="edu-card">
+          <div class="edu-thumb">
+            <img src="https://nc-portfolio.netlify.app/assets/images/student-class.jpg" alt="English">
+          </div>
+          <div class="edu-body">
+            <span class="edu-year">2008 – 2009</span>
+            <h5 class="edu-title">English</h5>
+            <p class="edu-text">Studied English language and teaching preparation at <a href="https://www.aaci.org.ar/" class="text-primary" target="_blank"><strong>AACI</strong></a>.</p>
+          </div>
+        </article>
+
+        <article class="edu-card">
+          <div class="edu-thumb">
+            <img src="https://nc-portfolio.netlify.app/assets/images/code.jpg" alt="HTML and CSS">
+          </div>
+          <div class="edu-body">
+            <span class="edu-year">2002</span>
+            <h5 class="edu-title">HTML &amp; CSS</h5>
+            <p class="edu-text">Studied front-end fundamentals at <a href="https://davinci.edu.ar/" class="text-primary" target="_blank"><strong>Escuela Da Vinci</strong></a> &amp; <a href="https://www.educacionit.com/" class="text-primary" target="_blank"><strong>Educación IT</strong></a>.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+    <section class="team2 cid-sFboEQWh5X pt-5 pb-4" id="team2-1y">
+
+
+    <div class="container">
+
+      <div class="card">
+        <div class="card-wrapper">
+          <div class="row align-items-center pt-3 pb-3">
+            <div class="col-12 col-md-3">
+              <div class="image-wrapper testimonials">
+                <img src="https://nc-portfolio.netlify.app/assets/images/testimonial.png" alt="Testimonial" class="">
+              </div>
+            </div>
+            <div class="col-12 col-md">
+              <div class="card-box">
+
+                <h4 class="card-title mbr-fonts-style m-0 display-5">
+                  <strong>Pablo Vallejo</strong>
+                </h4>
+                <h5 class="item-title mbr-fonts-style display-4">
+                  <strong>Service Designer</strong>
+                </h5>
+                <p class="mbr-text mbr-fonts-style display-7">
+                  "Natalia is a designer with a great sensitivity for aesthetics and shape. Their
+                  motivation and proactivity had a positive effect on the work group. She had an
+                  excellent dialogue with all the actors involved in the project, determined by their
+                  profile and role. Natalia is a great designer and an excellent person and is a
+                  valuable asset to any team."
+                </p>
+
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-wrapper">
+          <div class="row align-items-center pt-3 pb-3">
+            <div class="col-12 col-md-3">
+              <div class="image-wrapper testimonials">
+                <img src="https://nc-portfolio.netlify.app/assets/images/testimonial.png" alt="Testimonial" class="">
+              </div>
+            </div>
+            <div class="col-12 col-md">
+              <div class="card-box">
+                <h4 class="card-title mbr-fonts-style m-0 display-5"><strong>Andrés Patarroyo</strong>
+                </h4>
+                <h5 class="item-title mbr-fonts-style display-4">
+                  <strong>Product Manager</strong>
+                </h5>
+                <p class="mbr-text mbr-fonts-style display-7">I met Natalia when I was working as a
+                  Designer in Globant in the redesign of the teacher's website for Scholastic. During
+                  my work with Natalia, she was very efficient, professional and a very talented
+                  designer.She is very proactive, has excellent communication skills and is very
+                  client-oriented. She pays attention to details having an effective management of
+                  specific feedback. She is very flexible, hence, she can adapt to changed
+                  circumstances.
+                  <br>In general, I recommend Natalia to any company, she is a very talented woman and
+                  has a proven record of success working with world-class companies.
+                </p>
+
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section data-bs-version="5.1" class="form03 cid-uCOU6Fq1eq pt-5 pb-5" id="form03-4">
+    <div class="container">
+      <div class="row contact-row justify-content-between">
+        <div class="col-12 col-lg-6 contact-form-col">
+          <div class="contact-header">
+            <h3 class="mbr-section-title mbr-fonts-style display-2">
+              <strong>Contact Me</strong>
+            </h3>
+            <p class="mbr-text mbr-fonts-style display-7">
+              I’d love to hear from you! Fill out the form and I’ll get back to you soon.
+            </p>
+          </div>
+
+          <div class="mbr-form" data-form-type="formoid">
+            <form action="https://mobirise.eu/" method="POST" class="mbr-form form-with-styler" data-form-title="Form Name"><input type="hidden" name="email" data-form-email="true" value="jssJo0AnF7cja8TkwuJ08xWm68ST13r3nPCmueOCSv+dFHc/A6MtmRtMwZAXiTWoGqYG8Gn0T5sdWjqBBPNxfreetWD5RhIGUqGJFxlKFHB+e56nIBu49ZSe1SxEY3aV">
+              <div class="row">
+                <div hidden="hidden" data-form-alert="" class="alert alert-success col-12">Thanks for filling out the form!</div>
+                <div hidden="hidden" data-form-alert-danger="" class="alert alert-danger col-12">
+                  Oops...! some problem!
+                </div>
+              </div>
+              <div class="dragArea row">
+                <div class="col-12 form-group mb-3" data-for="name">
+                  <input type="text" name="name" placeholder="Name" data-form-field="name" class="form-control" value="" id="name-form4-0" required>
+                </div>
+                <div class="col-12 form-group mb-3" data-for="email">
+                  <input type="email" name="email" placeholder="Email" data-form-field="email" class="form-control" value="" id="email-form4-0" required>
+                </div>
+                <div class="col-12 form-group mb-3" data-for="textarea">
+                  <textarea name="textarea" placeholder="Message" data-form-field="textarea" class="form-control" id="textarea-form03-4" required></textarea>
+                </div>
+                <div class="col-12 mbr-section-btn contact-submit-wrap">
+                  <button type="submit" class="btn btn-primary display-7">Send Message</button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <div class="col-12 col-lg-6">
+          <div class="image-wrapper contact-image-wrap">
+            <img class="w-100" src="https://nc-portfolio.netlify.app/assets/images/contact.jpg" alt="Contact Me">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+
+  <script src="https://nc-portfolio.netlify.app/assets/bootstrap/js/bootstrap.bundle.min.js"></script>
+
+  <script src="https://nc-portfolio.netlify.app/assets/smoothscroll/smooth-scroll.js"></script>
+  <script src="https://nc-portfolio.netlify.app/assets/ytplayer/index.js"></script>
+  <script src="https://nc-portfolio.netlify.app/assets/dropdown/js/navbar-dropdown.js"></script>
+  <script src="https://nc-portfolio.netlify.app/assets/theme/js/script.js"></script>
+  <script src="https://nc-portfolio.netlify.app/assets/formoid/formoid.min.js"></script>
+
+  <div id="scrollToTop" class="scrollToTop mbr-arrow-up">
+    <a style="text-align: center;">
+      <i class="mbr-arrow-up-icon mbr-arrow-up-icon-cm cm-icon cm-icon-smallarrow-up"></i>
+    </a>
+  </div>
+
+</body>
+
+</html>
