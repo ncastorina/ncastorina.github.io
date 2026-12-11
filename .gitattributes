@@ -1,0 +1,3 @@
+# Los scripts de deploy son shell scripts: si se guardan en CRLF el shebang falla
+# con "bad interpreter". eol=lf fuerza LF en el repo y en cualquier checkout.
+*.command text eol=lf

@@ -16,8 +16,10 @@ AUDIT-REPORT.md             Hallazgos de la auditoría y estado de remediación
 .audit-ledger.md            Registro de decisiones con evidencia
 AGENTS.md                   Reglas para quien (humano o IA) edite el repo
 DESIGN.md                   Sistema visual: tokens, tipografía, componentes
-deploy.ps1                  Arma dist\ (index.html + assets/) para publicar
+deploy.ps1                  Arma dist\ (index.html + assets/) para publicar · Windows
+deploy.command              Lo mismo para macOS/Linux: doble clic en el Finder o ./deploy.command
 .gitignore                  Excluye dist/
+.gitattributes              Fuerza LF en deploy.command
 assets/
   bootstrap/ dropdown/ formoid/ smoothscroll/ socicon/ theme/ ytplayer/
   images/                   20 full-size optimizados de los lightbox + nana.png (og:image) + favicon.png + marble.jpg
@@ -53,19 +55,27 @@ Los cambios van en un branch y se integran con un Pull Request; no se commitea d
 
 ## Publicar
 
-Netlify, arrastrando la carpeta **`dist\`** (Deploys → Drag and drop). Esa carpeta la arma
+Netlify, arrastrando la carpeta **`dist/`** (Deploys → Drag and drop). Esa carpeta la arma
 el script con solo lo publicable:
 
 ```powershell
-.\deploy.ps1
+.\deploy.ps1          # Windows
 ```
 
-Copia `index.html` + `assets/` a `dist\`, valida que existan las miniaturas y que ninguna
-imagen apunte al dominio remoto, y muestra el peso final. `dist/` está en `.gitignore`:
-no se versiona, así que no hay una copia duplicada del sitio.
+```bash
+./deploy.command      # macOS / Linux (o doble clic en el Finder)
+```
+
+Los dos hacen lo mismo: copian `index.html` + `assets/` a `dist/`, validan que existan las
+miniaturas y que ninguna imagen apunte al dominio remoto, y muestran el peso final.
+`dist/` está en `.gitignore`: no se versiona, así que no hay una copia duplicada del sitio.
 
 > No publiques la raíz del repo: además del sitio subiría los `*.md` y
-> `index.backup-audit.html` (un duplicado indexable). Arrastrá siempre `dist\`.
+> `index.backup-audit.html` (un duplicado indexable). Arrastrá siempre `dist/`.
+>
+> En macOS se ejecuta con el bash del sistema (3.2), no hace falta instalar nada. La primera
+> vez, si el sistema no deja abrirlo, alcanza con `chmod +x deploy.command`; después queda
+> como doble clic. El script termina dejando `dist/` seleccionado en el Finder.
 >
 > Si PowerShell bloquea el script por política de ejecución:
 > `powershell -ExecutionPolicy Bypass -File .\deploy.ps1`

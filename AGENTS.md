@@ -49,9 +49,10 @@ en SHA-1 ni clonar con una versión vieja de Git. Requiere Git 2.29 o superior (
     `og:image` y `og:url` son absolutos a propósito. No reintroducir URLs absolutas para
     assets; si un CSS del tema trae una `url()` absoluta, resolverla con un override en el
     bloque inline (ya se hizo con `marble.jpg`).
-11. **Lo que se publica es `dist\`**, armado con `.\deploy.ps1` (copia `index.html` +
-    `assets/`). Nunca subir la raíz del repo: expondría los `*.md` y
-    `index.backup-audit.html`. `dist/` está gitignorado: no versionar su contenido.
+11. **Lo que se publica es `dist/`**, armado con `.\deploy.ps1` (Windows) o
+    `./deploy.command` (macOS; mismos chequeos). Nunca subir la raíz del repo: expondría los
+    `*.md` y `index.backup-audit.html`. `dist/` está gitignorado: no versionar su contenido.
+    Si se agrega una guarda a uno de los dos scripts, replicarla en el otro.
 
 ## Verificación mínima antes de dar algo por terminado
 
