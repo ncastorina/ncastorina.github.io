@@ -1,2 +1,2 @@
-# Carpeta generada por deploy.ps1: no se versiona (evita duplicar el sitio).
+# Restos de los deploys manuales viejos (Netlify + dist/): no se versionan.
 dist/
