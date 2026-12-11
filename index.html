@@ -41,7 +41,24 @@
       --nc-radius: 16px;
     }
 
-    /* Solo 2 tipografias en todo el sitio: Noto Sans en titulos, Inter en copy */
+    /* Solo 2 tipografias en todo el sitio: Noto Sans en titulos, Inter en copy.
+       Importante: el bloque de titulos va DESPUES del de Inter. Ambos empatan en
+       especificidad (body .mbr-section-title vs body .mbr-fonts-style) y gana el ultimo. */
+    body,
+    body p,
+    body a,
+    body li,
+    body span,
+    body label,
+    body input,
+    body textarea,
+    body button,
+    body .mbr-text,
+    body .mbr-fonts-style,
+    #nc-case-studies {
+      font-family: "Inter", sans-serif !important;
+    }
+
     body h1,
     body h2,
     body h3,
@@ -59,21 +76,6 @@
     #nc-case-studies .cs-title,
     #nc-case-studies .cs-client {
       font-family: "Noto Sans", sans-serif !important;
-    }
-
-    body,
-    body p,
-    body a,
-    body li,
-    body span,
-    body label,
-    body input,
-    body textarea,
-    body button,
-    body .mbr-text,
-    body .mbr-fonts-style,
-    #nc-case-studies {
-      font-family: "Inter", sans-serif !important;
     }
 
     /* Jerarquia visual unificada con Selected Case Studies */

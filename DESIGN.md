@@ -31,15 +31,14 @@ Si algo no está acá, probablemente viene del tema Mobirise y no se debe reinve
 
 ## Tipografía
 
-Dos familias cargadas de Google Fonts: **Inter** (casi todo) y **Noto Sans** (acento en
-títulos puntuales).
+Dos familias cargadas de Google Fonts: **Inter** (copy) y **Noto Sans** (títulos).
 
-| Rol | Fuente efectiva | Tamaño / peso / color |
+| Rol | Fuente | Tamaño / peso / color |
 |---|---|---|
-| Hero (H1) | Inter | `display-2` del tema, 700, navy, `1.15` |
-| Título de sección | Inter | `display-2` del tema, 700, navy, `1.15` |
-| Subtítulo de sección | Inter | `1.05rem`, 600, muted |
-| Título de ítem (features / team) | Inter | 700, navy |
+| Hero (H1) | Noto Sans | `display-2` del tema, 700, navy, `1.15` |
+| Título de sección | Noto Sans | `display-2` del tema, 700, navy, `1.15` |
+| Subtítulo de sección | Noto Sans | `1.05rem`, 600, muted |
+| Título de ítem (features / team) | Noto Sans | 700, navy |
 | Copy / párrafos | Inter | `0.92rem`, 400, `1.5`, body |
 | Título de case study (`.cs-title`) | Noto Sans | `1.28rem`, 700, navy, `1.25` |
 | Título de educación (`.edu-title`) | Noto Sans | `1.05rem`, 700, navy |
@@ -49,22 +48,14 @@ títulos puntuales).
 | Listas de experiencia | Inter | `0.92rem`, `1.5`, body |
 | Footer | Inter | `0.875rem` |
 
-> **Deuda conocida (no corregida):** el CSS declara Noto Sans para todos los títulos, pero
-> `body .mbr-fonts-style` (Inter) tiene la misma especificidad, se declara después y gana el
-> empate. Por eso `h1`, `h2` y `.item-title` renderizan Inter, y Noto Sans solo aparece donde
-> el selector es más específico (`.cs-title`, `.edu-title`, `.timeline-project-heading`).
-> Es un comportamiento **preexistente** (ya estaba en `index.backup-audit.html`) y está en
-> producción: corregirlo cambia el aspecto de todos los títulos, así que requiere una
-> decisión de diseño, no un "fix" silencioso.
-
 Reglas:
 
-- Cualquier override de fuentes va con `!important` en el bloque inline: el tema declara
-  familias propias (por ejemplo **Noto Serif** en el título de Contacto) y sin el override
-  se rompe la unidad tipográfica.
+- Hay dos bloques con la **misma especificidad**: el de Inter va primero y el de títulos
+  (Noto Sans) va **después**. Si se vuelve a invertir, los títulos vuelven a renderizar
+  Inter. Mantener el orden.
+- Los overrides usan `!important` para ganarle a los estilos del tema (por ejemplo el
+  título de Contacto usa Noto Serif en el tema). No quitarlo.
 - No introducir una tercera familia ni cargar pesos extra de Google Fonts.
-- Si se decide que los títulos sean Noto Sans, mover el bloque de títulos **después** del
-  bloque de Inter (o subir su especificidad) y revisar el sitio completo.
 
 ## Layout y ritmo
 
