@@ -1,7 +1,7 @@
 # Portfolio — Natalia Castorina
 
 Portfolio one-page de **Natalia Castorina** (UX/UI & AI Product Designer), publicado en
-<https://nc-portfolio.netlify.app>.
+<https://ncastorina.github.io/>.
 
 Es un sitio **estático**: un único `index.html` con el contenido y una capa de marca
 (bloque `<style>` inline), más un tema Bootstrap 5.1 / Mobirise congelado en `assets/`.
@@ -11,19 +11,17 @@ No hay build, ni `package.json`, ni dependencias que instalar: se edita el HTML 
 
 ```
 index.html                  Contenido + capa de marca (bloque <style> inline)
-index.backup-audit.html     Snapshot previo a la auditoría (borrar al validar el deploy)
-AUDIT-REPORT.md             Hallazgos de la auditoría y estado de remediación
-.audit-ledger.md            Registro de decisiones con evidencia
-AGENTS.md                   Reglas para quien (humano o IA) edite el repo
-DESIGN.md                   Sistema visual: tokens, tipografía, componentes
-deploy.ps1                  Arma dist\ (index.html + assets/) para publicar · Windows
-deploy.command              Lo mismo para macOS/Linux: doble clic en el Finder o ./deploy.command
-.gitignore                  Excluye dist/
-.gitattributes              Fuerza LF en deploy.command
 assets/
   bootstrap/ dropdown/ formoid/ smoothscroll/ socicon/ theme/ ytplayer/
   images/                   20 full-size optimizados de los lightbox + nana.png (og:image) + favicon.png + marble.jpg
   images/opt/               44 WebP que carga la página (1.94 MB)
+README.md                   Este archivo
+DESIGN.md                   Sistema visual: tokens, tipografía, componentes
+AGENTS.md                   Reglas para quien (humano o IA) edite el repo
+docs/audit/
+  AUDIT-REPORT.md           Hallazgos de la auditoría y estado de remediación (histórico)
+  .audit-ledger.md          Registro de decisiones con evidencia (histórico)
+.gitignore                  Excluye restos de deploys manuales viejos
 ```
 
 ## Ver en local
@@ -45,9 +43,9 @@ Luego abrir <http://localhost:8080>.
 
 ## Repositorio
 
-Código en <https://github.com/ncastorina/nc-portfolio> (privado, rama por defecto `main`).
-Los cambios van en un branch y se integran con un Pull Request; no se commitea directo a
-`main`.
+Código en <https://github.com/ncastorina/ncastorina.github.io> (público, rama por defecto
+`main`). Los cambios van en un branch y se integran con un Pull Request; no se commitea
+directo a `main`.
 
 > El repo usa **SHA-256** como formato de objetos (`git rev-parse --show-object-format` →
 > `sha256`). Git no puede hacer fetch/push entre SHA-1 y SHA-256 (`mismatched algorithms`):
@@ -55,30 +53,16 @@ Los cambios van en un branch y se integran con un Pull Request; no se commitea d
 
 ## Publicar
 
-Netlify, arrastrando la carpeta **`dist/`** (Deploys → Drag and drop). Esa carpeta la arma
-el script con solo lo publicable:
+GitHub Pages publica **la raíz de `main`** automáticamente en cada push: no hay build,
+ni carpeta `dist/`, ni paso manual. Alcanza con mergear el Pull Request.
 
-```powershell
-.\deploy.ps1          # Windows
-```
-
-```bash
-./deploy.command      # macOS / Linux (o doble clic en el Finder)
-```
-
-Los dos hacen lo mismo: copian `index.html` + `assets/` a `dist/`, validan que existan las
-miniaturas y que ninguna imagen apunte al dominio remoto, y muestran el peso final.
-`dist/` está en `.gitignore`: no se versiona, así que no hay una copia duplicada del sitio.
-
-> No publiques la raíz del repo: además del sitio subiría los `*.md` y
-> `index.backup-audit.html` (un duplicado indexable). Arrastrá siempre `dist/`.
+> Como Pages sirve toda la raíz, **todo lo que esté en el root es público** en el dominio
+> (incluidos este README y los `.md` de documentación). No agregar borradores, duplicados
+> del sitio ni archivos con datos que no deban publicarse.
 >
-> En macOS se ejecuta con el bash del sistema (3.2), no hace falta instalar nada. La primera
-> vez, si el sistema no deja abrirlo, alcanza con `chmod +x deploy.command`; después queda
-> como doble clic. El script termina dejando `dist/` seleccionado en el Finder.
->
-> Si PowerShell bloquea el script por política de ejecución:
-> `powershell -ExecutionPolicy Bypass -File .\deploy.ps1`
+> Si en el futuro se quiere publicar solo `index.html` + `assets/`, la vía es un workflow
+> de GitHub Actions que arme un artefacto (`actions/deploy-pages`); requiere cambiar
+> **Settings → Pages → Source** a "GitHub Actions".
 
 | Concepto | Valor |
 |---|---|
@@ -96,15 +80,14 @@ miniaturas y que ninguna imagen apunte al dominio remoto, y muestran el peso fin
 - Full-size de los lightbox: **19.85 MB → 2.94 MB** (-85 %), con tope de 2560 px.
 - Carpeta reducida de 75.2 MB a ≈ 6.7 MB (se archivaron fuera del sitio los masters
   originales, los full-size originales y el proyecto Mobirise).
-- Único pendiente bloqueado: validar el sitio desplegado y, después, borrar
-  `index.backup-audit.html`.
+- Snapshot previo a la auditoría eliminado: sigue recuperable del historial de git.
 
 ## Documentación
 
 | Archivo | Para qué |
 |---|---|
-| `AUDIT-REPORT.md` | Qué se encontró y qué se corrigió (histórico) |
-| `.audit-ledger.md` | Decisiones y evidencia de cada fase (histórico) |
+| `docs/audit/AUDIT-REPORT.md` | Qué se encontró y qué se corrigió (histórico) |
+| `docs/audit/.audit-ledger.md` | Decisiones y evidencia de cada fase (histórico) |
 | `AGENTS.md` | Reglas operativas y verificación antes de dar algo por hecho |
 | `DESIGN.md` | Cómo se ve y por qué: tokens y patrones visuales |
 
