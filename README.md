@@ -16,6 +16,8 @@ AUDIT-REPORT.md             Hallazgos de la auditoría y estado de remediación
 .audit-ledger.md            Registro de decisiones con evidencia
 AGENTS.md                   Reglas para quien (humano o IA) edite el repo
 DESIGN.md                   Sistema visual: tokens, tipografía, componentes
+deploy.ps1                  Arma dist\ (index.html + assets/) para publicar
+.gitignore                  Excluye dist/
 assets/
   bootstrap/ dropdown/ formoid/ smoothscroll/ socicon/ theme/ ytplayer/
   images/                   20 full-size optimizados de los lightbox + nana.png (og:image) + favicon.png + marble.jpg
@@ -41,12 +43,26 @@ Luego abrir <http://localhost:8080>.
 
 ## Publicar
 
-Netlify, subiendo **la carpeta completa**. Es imprescindible incluir `assets/images/opt/`:
-los `<img>` usan rutas relativas y, si se sube solo el `index.html`, las miniaturas dan 404.
+Netlify, arrastrando la carpeta **`dist\`** (Deploys → Drag and drop). Esa carpeta la arma
+el script con solo lo publicable:
+
+```powershell
+.\deploy.ps1
+```
+
+Copia `index.html` + `assets/` a `dist\`, valida que existan las miniaturas y que ninguna
+imagen apunte al dominio remoto, y muestra el peso final. `dist/` está en `.gitignore`:
+no se versiona, así que no hay una copia duplicada del sitio.
+
+> No publiques la raíz del repo: además del sitio subiría los `*.md` y
+> `index.backup-audit.html` (un duplicado indexable). Arrastrá siempre `dist\`.
+>
+> Si PowerShell bloquea el script por política de ejecución:
+> `powershell -ExecutionPolicy Bypass -File .\deploy.ps1`
 
 | Concepto | Valor |
 |---|---|
-| Peso de la carpeta (sin `.git`) | ≈ 6.7 MB |
+| Peso de la carpeta publicada | ≈ 6.7 MB |
 | Descarga inicial (imágenes + CSS/JS) | ≈ 2.38 MB |
 | Imágenes de la página | 44 WebP · 1.94 MB |
 | Imágenes "ver tamaño completo" | 20 optimizadas · 2.94 MB · solo al hacer clic |
