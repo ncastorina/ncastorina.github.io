@@ -12,6 +12,16 @@ Sitio estático de una sola página. **No hay build, ni tests, ni gestor de paqu
 y, al final del `<head>`, un bloque `<style>` con toda la capa de marca. Los CSS/JS del
 tema viven en `assets/` y son generados: no se editan a mano.
 
+## Repositorio
+
+Remoto: <https://github.com/ncastorina/nc-portfolio> (privado). `main` es la rama por
+defecto y no se commitea directo: cada cambio va en un branch + Pull Request.
+
+El repo usa **SHA-256** (`git rev-parse --show-object-format` → `sha256`). Git no puede
+hacer fetch/push entre SHA-1 y SHA-256 (`mismatched algorithms`): no re-inicializar el repo
+en SHA-1 ni clonar con una versión vieja de Git. Requiere Git 2.29 o superior (probado con
+2.56.1).
+
 ## Reglas duras
 
 1. **Mobirise está retirado.** No regenerar el sitio, no reintroducir `project.mobirise`,
@@ -87,6 +97,9 @@ Y en el navegador (Chrome DevTools MCP o manual):
 
 - Validar el sitio desplegado (nav, formulario, footer) y después borrar
   `index.backup-audit.html`.
+- Al mergear el PR #1, alinear `main` local (`git branch -f main origin/main`) y decidir si
+  `v1.0.0` se recrea sobre el commit re-baseado y se pushea: hoy apunta a la historia previa
+  al rebase y no está en el remoto.
 - Los 20 "full size" de los lightbox están optimizados (tope 2560 px, ≈ 2.94 MB en total);
   los originales están archivados en un zip fuera del sitio.
 - `disney-1.png` / `disney-2.png` se sirven a 642×760 y el layout pide 866×800: se ven

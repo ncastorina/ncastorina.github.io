@@ -41,6 +41,16 @@ Luego abrir <http://localhost:8080>.
 > Solo `og:image` y `og:url` conservan la URL absoluta, porque los crawlers de redes
 > sociales necesitan el dominio completo.
 
+## Repositorio
+
+Código en <https://github.com/ncastorina/nc-portfolio> (privado, rama por defecto `main`).
+Los cambios van en un branch y se integran con un Pull Request; no se commitea directo a
+`main`.
+
+> El repo usa **SHA-256** como formato de objetos (`git rev-parse --show-object-format` →
+> `sha256`). Git no puede hacer fetch/push entre SHA-1 y SHA-256 (`mismatched algorithms`):
+> requiere Git 2.29 o superior (probado con 2.56.1) y no se debe recrear el repo en SHA-1.
+
 ## Publicar
 
 Netlify, arrastrando la carpeta **`dist\`** (Deploys → Drag and drop). Esa carpeta la arma
