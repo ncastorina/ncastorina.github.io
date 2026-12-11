@@ -18,9 +18,10 @@ tema viven en `assets/` y son generados: no se editan a mano.
    no "volver a importar". Los cambios se hacen a mano.
 2. **Toda `<img>` de contenido apunta a `assets/images/opt/*.webp`** (rutas relativas).
    Nunca volver a URLs absolutas para imágenes.
-3. **No borrar los 22 archivos sueltos de `assets/images/`**: son los 20 originales que
-   abren los links "ver tamaño completo", más `nana.png` (og:image) y `favicon.png`.
-   Tampoco borrar `assets/images/opt/`: sin esa carpeta el deploy queda sin miniaturas.
+3. **No borrar los 23 archivos sueltos de `assets/images/`**: son los 20 originales que
+   abren los links "ver tamaño completo", más `nana.png` (og:image), `favicon.png` y
+   `marble.jpg` (fondo de Experience). Tampoco borrar `assets/images/opt/`: sin esa
+   carpeta el deploy queda sin miniaturas.
 4. **El formulario lo maneja formoid** (`data-form-type="formoid"`). No agregar lógica de
    submit, fetch ni validación propia; solo markup accesible (labels, `aria-*`).
 5. **Mantener las clases del tema** (`mbr-*`, `cid-*`, `data-bs-version`) y **no aplanar
@@ -34,10 +35,10 @@ tema viven en `assets/` y son generados: no se editan a mano.
 8. **Codificación:** UTF-8 sin BOM. `index.html` es LF-only; conservar ese line ending.
 9. **No romper el footer minimal** (`footer.nc-footer`) ni su `padding-bottom: 104px` en
    ≤767 px: deja lugar para el botón flotante `#scrollToTop`.
-10. **Estado conocido de URLs:** los `<link>`/`<script>` del tema y los `href` de los
-    lightbox todavía usan `https://nc-portfolio.netlify.app/...`. No cambiarlos sin
-    verificar antes que el archivo local sea idéntico al remoto (SHA-256); el resto de
-    las imágenes ya es relativo.
+10. **URLs relativas:** CSS, JS, imágenes y links del lightbox usan rutas relativas. Solo
+    `og:image` y `og:url` son absolutos a propósito. No reintroducir URLs absolutas para
+    assets; si un CSS del tema trae una `url()` absoluta, resolverla con un override en el
+    bloque inline (ya se hizo con `marble.jpg`).
 
 ## Verificación mínima antes de dar algo por terminado
 
@@ -52,6 +53,10 @@ $h = Get-Content -Raw index.html
 $lb = [regex]::Matches($h, '<a\b[^>]*href="(?:https://nc-portfolio\.netlify\.app/)?assets/images/([^"?#]+)"') |
       ForEach-Object { $_.Groups[1].Value } | Sort-Object -Unique
 $lb | Where-Object { -not (Test-Path (Join-Path 'assets\images' $_)) }
+
+# 0 referencias a assets por dominio; solo og:image/og:url quedan absolutos
+(Select-String index.html -Pattern '(href|src)="https://nc-portfolio\.netlify\.app').Count  # 0
+(Select-String index.html -Pattern 'content="https://nc-portfolio\.netlify\.app').Count     # 2
 ```
 
 Y en el navegador (Chrome DevTools MCP o manual):

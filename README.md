@@ -18,7 +18,7 @@ AGENTS.md                   Reglas para quien (humano o IA) edite el repo
 DESIGN.md                   Sistema visual: tokens, tipografía, componentes
 assets/
   bootstrap/ dropdown/ formoid/ smoothscroll/ socicon/ theme/ ytplayer/
-  images/                   20 originales de los lightbox + nana.png (og:image) + favicon.png
+  images/                   20 originales de los lightbox + nana.png (og:image) + favicon.png + marble.jpg
   images/opt/               44 WebP que carga la página (1.94 MB)
 ```
 
@@ -35,9 +35,9 @@ python -m http.server 8080
 
 Luego abrir <http://localhost:8080>.
 
-> Los `<link>` de CSS y los `<script>` todavía apuntan a `https://nc-portfolio.netlify.app/...`
-> (se verificó que son idénticos byte a byte a los locales). El preview funciona igual,
-> pero usa el CSS del dominio. Ver "Pendientes" en `AGENTS.md`.
+> Todo el sitio usa rutas relativas: CSS, JS, imágenes y los links de "ver tamaño completo".
+> Solo `og:image` y `og:url` conservan la URL absoluta, porque los crawlers de redes
+> sociales necesitan el dominio completo.
 
 ## Publicar
 
@@ -54,6 +54,8 @@ los `<img>` usan rutas relativas y, si se sube solo el `index.html`, las miniatu
 ## Estado
 
 - Auditoría aplicada por completo (P0, accesibilidad, formulario, rendimiento, P2).
+- CSS/JS, links de "ver tamaño completo" y el fondo de Experience usan rutas **relativas**:
+  el sitio ya no depende del dominio para renderizar. `marble.jpg` se sirvió local.
 - Imágenes optimizadas: **44.3 MB → 1.94 MB** (-96 %), sin cambios de layout.
 - Carpeta reducida de 75.2 MB a ≈ 23 MB (se archivaron fuera del sitio los masters
   originales y el proyecto Mobirise).

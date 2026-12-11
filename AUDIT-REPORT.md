@@ -63,6 +63,7 @@
 | M3 | `Array.findLast` sin fallback para navegadores viejos | ✅ Corregido (loop `for...of`) |
 | L1 | Imágenes estiradas en Testimonials y logos de Clients (regresión de las dimensiones agregadas en Fase 3: el atributo `height` pisaba el `width` del tema) | ✅ Corregido — `height: auto` acotado + `aspect-ratio` por imagen; verificado 0 imágenes deformadas y consola limpia |
 | L2 | Imágenes sobredimensionadas: la página descargaba **44.3 MB** en 44 archivos (ej. `contact.jpg` 11 MB servido a 589 px de ancho, `macro.jpg` 6.1 MB a 358 px) | ✅ Corregido — variantes WebP a medida en `assets/images/opt/` (**1.94 MB, -96 %**); ver "Optimización de imágenes" abajo |
+| L3 | CSS/JS, lightbox y navbar dependían de `nc-portfolio.netlify.app`, y el fondo de Experience se pedía al dominio | ✅ Corregido — 33 referencias pasan a rutas relativas y `marble.jpg` se sirve local; solo `og:image`/`og:url` quedan absolutos |
 
 ### Optimización de imágenes (11/12/2026)
 
