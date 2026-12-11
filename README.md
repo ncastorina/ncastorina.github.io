@@ -64,8 +64,9 @@ No hay carpeta `dist/` ni drag and drop: alcanza con mergear el Pull Request.
 > **Configuración inicial, una sola vez:** en **Settings → Pages → Source** hay que elegir
 > **GitHub Actions**. Ese cambio requiere permiso de **admin** sobre el repo: una cuenta con
 > solo `push` (como la que firma los commits) recibe `404` al intentarlo por API y no ve la
-> opción en Settings. Si la fuente queda en "Deploy from a branch", el workflow corre pero el
-> paso de deploy falla. Los `.md` del
+> opción en Settings. Si la fuente queda en "Deploy from a branch", el build legacy se sigue
+> disparando en cada push y compite con el deploy del workflow (y publica los `.md`): recién
+> con la fuente en GitHub Actions queda un solo publicador. Los `.md` del
 repo no llegan al sitio, aunque el repo sea público: no se copian al artefacto.
 
 > Si el workflow falla, el sitio sigue sirviendo la última versión publicada (no se cae).
