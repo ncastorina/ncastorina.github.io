@@ -13,7 +13,6 @@ body{
 }
 .display-8{
   font-weight: 600;
-    text-transform: uppercase;
     letter-spacing: 4px;
     font-size: 18px;
     font-family: "Inter", serif;
@@ -1230,6 +1229,7 @@ a {
   padding-top: 6rem;
   padding-bottom: 6rem;
   background-color: #19133A;
+  border-bottom: 4px solid blue;
 }
 .cid-uCOU6Fq1eq .row {
   flex-direction: row-reverse;
