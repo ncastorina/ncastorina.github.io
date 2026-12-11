@@ -18,7 +18,7 @@ AGENTS.md                   Reglas para quien (humano o IA) edite el repo
 DESIGN.md                   Sistema visual: tokens, tipografía, componentes
 assets/
   bootstrap/ dropdown/ formoid/ smoothscroll/ socicon/ theme/ ytplayer/
-  images/                   20 originales de los lightbox + nana.png (og:image) + favicon.png + marble.jpg
+  images/                   20 full-size optimizados de los lightbox + nana.png (og:image) + favicon.png + marble.jpg
   images/opt/               44 WebP que carga la página (1.94 MB)
 ```
 
@@ -46,10 +46,10 @@ los `<img>` usan rutas relativas y, si se sube solo el `index.html`, las miniatu
 
 | Concepto | Valor |
 |---|---|
-| Peso de la carpeta (sin `.git`) | ≈ 23 MB |
+| Peso de la carpeta (sin `.git`) | ≈ 6.7 MB |
 | Descarga inicial (imágenes + CSS/JS) | ≈ 2.38 MB |
 | Imágenes de la página | 44 WebP · 1.94 MB |
-| Imágenes "ver tamaño completo" | 20 originales · se descargan solo al hacer clic |
+| Imágenes "ver tamaño completo" | 20 optimizadas · 2.94 MB · solo al hacer clic |
 
 ## Estado
 
@@ -57,8 +57,9 @@ los `<img>` usan rutas relativas y, si se sube solo el `index.html`, las miniatu
 - CSS/JS, links de "ver tamaño completo" y el fondo de Experience usan rutas **relativas**:
   el sitio ya no depende del dominio para renderizar. `marble.jpg` se sirvió local.
 - Imágenes optimizadas: **44.3 MB → 1.94 MB** (-96 %), sin cambios de layout.
-- Carpeta reducida de 75.2 MB a ≈ 23 MB (se archivaron fuera del sitio los masters
-  originales y el proyecto Mobirise).
+- Full-size de los lightbox: **19.85 MB → 2.94 MB** (-85 %), con tope de 2560 px.
+- Carpeta reducida de 75.2 MB a ≈ 6.7 MB (se archivaron fuera del sitio los masters
+  originales, los full-size originales y el proyecto Mobirise).
 - Único pendiente bloqueado: validar el sitio desplegado y, después, borrar
   `index.backup-audit.html`.
 

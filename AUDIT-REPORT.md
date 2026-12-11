@@ -69,16 +69,25 @@
 
 - Se generaron 44 variantes WebP en `assets/images/opt/` con el tamaño exacto que necesita cada slot (`object-fit: cover` × DPR 2, verificado midiendo el layout real en 3 anchos de viewport). Nunca se agrandó ninguna imagen.
 - Los `<img>` de la página ahora apuntan a `assets/images/opt/*.webp` (rutas **relativas**, funcionan local y en el deploy).
-- Las **originales quedan intactas**: los 20 links "ver tamaño completo" (`<a target="_blank">`) siguen apuntando a la imagen grande, que solo se descarga al hacer clic.
+- Los **originales grandes se archivaron fuera del sitio**; los 20 links "ver tamaño completo" (`<a target="_blank">`) siguen apuntando a `assets/images/`, ahora con versiones optimizadas (ver "Lightbox" abajo). Se descargan solo al hacer clic.
 - `width`/`height` de cada `<img>` se sincronizaron con las dimensiones reales del nuevo archivo (0 layout shift: 18/18 cajas idénticas antes/después).
 - Ahorros: `contact.jpg` 11 MB → 108 KB · `macro.jpg` 6.1 MB → 107 KB · `2020.jpg` 4.1 MB → 102 KB · `colgate.jpg` 2.9 MB → 53 KB · `brianna.png` 2.3 MB → 12 KB (logo de 64×48).
 - Calidad validada con PSNR contra la original reescalada (36–47 dB en casi todos los casos, umbral de pérdida visible ≈ 30 dB) y con correlación sobre 64×64 respecto de la original (≥ 0.979) para descartar cruces de archivos; los logos PNG se guardaron en WebP lossless. No se requirió inspección visual.
 - **Peso total de la página: ≈ 44.7 MB → ≈ 2.38 MB** (1.94 MB de imágenes + 396 KB de CSS/JS).
 - Limpieza posterior: los 38 originales que quedaron sin ninguna referencia (31.58 MB) y el proyecto Mobirise (`draft/`) se archivan fuera del sitio en `C:\temp\nn-portfolio-2026-original-assets.zip` y se eliminan de la carpeta. La carpeta pasó de 75.2 MB (inicio de la auditoría) a **22.94 MB**, y el deploy solo sube lo que se usa.
 
+### Lightbox "ver tamaño completo" (11/12/2026)
+
+- Los 20 targets de los links `<a target="_blank">` pasaron de **19.85 MB a 2.94 MB** (-85 %). No se usan en `<img>`, así que no afectan la carga inicial ni el layout.
+- Regla: tope de 2560 px en el lado largo (sin agrandar) y recompresión JPEG q82 (mozjpeg, progresivo). En PNG se elige el menor entre palette y lossless. Se eliminan los metadatos.
+- Excepción: `scholastic-teachers-2.jpg` (760×5574, captura con texto chico) se dejó en su ancho nativo para no volverlo ilegible: 1.36 MB → 403 KB.
+- `women-2.jpg` y `google-cloud-2.jpg` ya eran chicos y no mejoraban: quedan igual.
+- Originales archivados fuera del sitio en `C:\temp\nn-portfolio-2026-lightbox-originals.zip` (18.5 MB).
+- **Carpeta total (sin `.git`): 22.95 MB → 6.66 MB.**
+
 ### Pendiente recomendado (fuera de alcance del HTML)
 
-- 🟡 **Optimizar los "full size" de los lightbox**: las 20 imágenes que se abren al hacer clic siguen siendo las originales (algunas de 3–6 MB, ej. `macro.jpg`, `colgate.jpg`, `wonga-everline.jpg`). Solo se descargan a demanda, así que no afectan la carga inicial.
+- ✅ ~~Optimizar los "full size" de los lightbox~~ — hecho: 19.85 MB → 2.94 MB (ver "Lightbox" arriba).
 - 🟡 `disney-1.png` / `disney-2.png` ya se sirven a 642×760 y el layout pide 866×800: se ven levemente escaladas por falta de un asset mayor.
 - Verificar los cambios en el sitio desplegado (nc-portfolio.netlify.app): los nav links `/#ancla` solo anclan correctamente en el dominio real.
 

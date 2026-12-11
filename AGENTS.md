@@ -84,8 +84,8 @@ Y en el navegador (Chrome DevTools MCP o manual):
 
 - Validar el sitio desplegado (nav, formulario, footer) y después borrar
   `index.backup-audit.html`.
-- Los 20 "full size" de los lightbox siguen siendo los originales (hasta 6 MB); solo se
-  descargan al hacer clic.
+- Los 20 "full size" de los lightbox están optimizados (tope 2560 px, ≈ 2.94 MB en total);
+  los originales están archivados en un zip fuera del sitio.
 - `disney-1.png` / `disney-2.png` se sirven a 642×760 y el layout pide 866×800: se ven
   levemente escaladas porque no hay un asset mayor.
 - `.cs-details-box` tiene scroll interno de 360 px: incómodo en móvil, pendiente de rediseño.
