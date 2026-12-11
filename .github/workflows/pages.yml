@@ -1,0 +1,111 @@
+# Publica el portfolio en GitHub Pages.
+#
+# Lo que se publica es solo index.html + assets/: el resto del repo (README, AGENTS,
+# AUDIT-REPORT, DESIGN, .audit-ledger) queda en el repo pero no se sirve en el sitio.
+# Por eso no hace falta ninguna carpeta dist/ versionada ni arrastrar nada a mano:
+# cada push a main publica.
+#
+# Las actions van pinneadas por SHA (con la version en el comentario): un tag como
+# @v4 se puede mover, un SHA no. Para actualizar, cambiar el SHA y el comentario.
+
+name: Publicar en GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Validar y preparar
+    runs-on: ubuntu-latest
+    steps:
+      # actions/checkout v7.0.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+
+      - name: Validar el HTML
+        run: |
+          set -euo pipefail
+
+          if [ ! -f index.html ]; then
+            echo "::error::Falta index.html."
+            exit 1
+          fi
+          if [ ! -d assets/images/opt ]; then
+            echo "::error::Falta assets/images/opt/: las miniaturas darian 404."
+            exit 1
+          fi
+
+          # index.html es LF-only: los CR rompen el diff y no aportan nada.
+          if [ "$(tr -cd '\r' < index.html | wc -c)" -ne 0 ]; then
+            echo "::error::index.html tiene CR (debe ser LF-only)."
+            exit 1
+          fi
+
+          if grep -q -E '<img[^>]+src="https://' index.html; then
+            echo "::error::Hay <img src=\"https://...\">. Las imagenes deben apuntar a assets/images/opt/."
+            exit 1
+          fi
+
+          # Los <img> pueden ocupar mas de una linea; se unen antes de extraer los src.
+          missing=0
+          while IFS= read -r src; do
+            case "$src" in
+              http://*|https://*|data:*)
+                echo "::error::Imagen remota: $src"
+                missing=1
+                ;;
+              *)
+                if [ ! -f "$src" ]; then
+                  echo "::error::Falta el archivo de la imagen: $src"
+                  missing=1
+                fi
+                ;;
+            esac
+          done < <(tr '\n' ' ' < index.html | grep -oE '<img[^>]*src="[^"]+"' | sed -E 's/.*src="([^"]+)"/\1/')
+
+          if [ "$missing" -ne 0 ]; then
+            exit 1
+          fi
+          echo "OK: todas las imagenes resuelven a archivos locales."
+
+      - name: Preparar el sitio
+        run: |
+          set -euo pipefail
+          site="$RUNNER_TEMP/site"
+          mkdir -p "$site"
+          cp index.html "$site/"
+          cp -R assets "$site/"
+          find "$site" -type f -name '.DS_Store' -delete
+          echo "archivos: $(find "$site" -type f | wc -l)"
+          echo "peso: $(du -sh "$site" | cut -f1)"
+          echo "en la raiz: $(ls -A "$site" | tr '\n' ' ')"
+
+      # actions/configure-pages v6.0.0
+      - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d
+
+      # actions/upload-pages-artifact v5.0.0
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9
+        with:
+          path: "${{ runner.temp }}/site"
+
+  deploy:
+    name: Publicar
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: "${{ steps.deployment.outputs.page_url }}"
+    steps:
+      # actions/deploy-pages v5.0.1
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346

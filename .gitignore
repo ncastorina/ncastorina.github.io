@@ -1,2 +1,6 @@
-# Carpeta generada por deploy.ps1: no se versiona (evita duplicar el sitio).
+# macOS: el Finder deja estos archivos en cualquier carpeta (y viajan si se commitean).
+.DS_Store
+._*
+
+# Restos de los deploys manuales viejos (Netlify + dist/): no se versionan.
 dist/

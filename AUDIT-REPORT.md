@@ -2,14 +2,14 @@
 
 | | |
 |---|---|
-| **Proyecto** | N.Castorina Portfolio (`nc-portfolio.netlify.app`) |
+| **Proyecto** | N.Castorina Portfolio (`ncastorina.github.io`) |
 | **Archivo auditado** | `index.html` (2.366 líneas, ~108 KB) |
 | **Fecha** | 11 de diciembre de 2026 |
 | **Remediación** | 11 de diciembre de 2026 — todas las fases aplicadas y verificadas (ver [Estado de remediación](#estado-de-remediación)) |
 | **Criterios aplicados** | Web Interface Guidelines (Vercel), WCAG 2.1 AA, buenas prácticas de rendimiento web |
 | **Severidades** | 🔴 P0 = bug funcional · 🟠 P1 = accesibilidad / rendimiento · 🟡 P2 = UX / mantenibilidad |
 
-> ⚠️ **Nota de versiones:** los números de línea de este reporte corresponden al archivo **original** (`index.backup-audit.html`). Las líneas cambiaron tras la remediación.
+> ⚠️ **Nota de versiones:** los números de línea de este reporte corresponden al archivo **original**. Ese snapshot ya no está en el árbol; se recupera del historial con `git show 4f9f91d:index.backup-audit.html > index.backup-audit.html`. Las líneas cambiaron tras la remediación.
 
 ---
 
@@ -17,7 +17,7 @@
 
 **Todas las fases fueron aplicadas y verificadas en Chrome** (consola sin errores, nav activo funcionando, anclas visibles, render sin regresiones). La remediación pasó además una **re-auditoría con revisor de contexto fresco** que detectó y corrigió 3 hallazgos propios (cierres `</h5>` huérfanos, 7 dimensiones de imagen incorrectas, conflictos `role`/`aria-live` y `findLast` sin fallback).
 
-**Registro de decisiones y evidencia:** `.audit-ledger.md` · **Backup del estado original:** `index.backup-audit.html`
+**Registro de decisiones y evidencia:** `.audit-ledger.md` · **Backup del estado original:** `index.backup-audit.html` en el historial de git (commit `4f9f91d`)
 
 ### Estado por hallazgo
 
