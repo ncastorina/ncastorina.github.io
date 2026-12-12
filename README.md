@@ -1,98 +1,100 @@
 # Portfolio — Natalia Castorina
 
-Portfolio one-page de **Natalia Castorina** (UX/UI & AI Product Designer), publicado en
+One-page portfolio for **Natalia Castorina** (UX/UI & AI Product Designer), published at
 <https://ncastorina.github.io/>.
 
-Es un sitio **estático**: un único `index.html` con el contenido y una capa de marca
-(bloque `<style>` inline), más un tema Bootstrap 5.1 / Mobirise congelado en `assets/`.
-No hay build, ni `package.json`, ni dependencias que instalar: se edita el HTML y se publica.
+It is a **static** site: a single `index.html` holding the content and a brand layer
+(inline `<style>` block), plus a Bootstrap 5.1 / Mobirise theme frozen in `assets/`.
+There is no build, no `package.json`, and no dependencies to install: edit the HTML and
+publish.
 
-## Estructura
+## Structure
 
 ```
-index.html                  Contenido + capa de marca (bloque <style> inline)
+index.html                  Content + brand layer (inline <style> block)
 assets/
   bootstrap/ dropdown/ formoid/ smoothscroll/ socicon/ theme/ ytplayer/
-  images/                   20 full-size optimizados de los lightbox + nana.png (og:image) + favicon.png + marble.jpg
-  images/opt/               44 WebP que carga la página (1.94 MB)
-README.md                   Este archivo
-DESIGN.md                   Sistema visual: tokens, tipografía, componentes
-AGENTS.md                   Reglas para quien (humano o IA) edite el repo
+  images/                   20 optimized full-size lightbox images + nana.png (og:image) + favicon.png + marble.jpg
+  images/opt/               44 WebP files loaded by the page (1.94 MB)
+README.md                   This file
+DESIGN.md                   Visual system: tokens, typography, components
+AGENTS.md                   Rules for anyone (human or AI) editing the repo
 docs/audit/
-  AUDIT-REPORT.md           Hallazgos de la auditoría y estado de remediación (histórico)
-  .audit-ledger.md          Registro de decisiones con evidencia (histórico)
-.gitignore                  Excluye restos de deploys manuales viejos
+  AUDIT-REPORT.md           Audit findings and remediation status (historical)
+  .audit-ledger.md          Decision log with evidence (historical)
+.gitignore                  Excludes leftovers from old manual deploys
 ```
 
-## Ver en local
+## View locally
 
-No requiere instalación. Conviene usar un servidor local (no `file://`) para que los
-links del nav funcionen: son del tipo `/#ancla`, que anclan dentro de la misma página.
+No installation required. It is best to use a local server (not `file://`) so the nav
+links work: they are of the `/#anchor` kind, which anchor within the same page.
 
 ```bash
 npx serve .
-# o
+# or
 python -m http.server 8080
 ```
 
-Luego abrir <http://localhost:8080>.
+Then open <http://localhost:8080>.
 
-> Todo el sitio usa rutas relativas: CSS, JS, imágenes y los links de "ver tamaño completo".
-> Solo `og:image` y `og:url` conservan la URL absoluta, porque los crawlers de redes
-> sociales necesitan el dominio completo.
+> The whole site uses relative paths: CSS, JS, images, and the "view full size" links.
+> Only `og:image` and `og:url` keep the absolute URL, because social network crawlers
+> need the full domain.
 
-## Repositorio
+## Repository
 
-Código en <https://github.com/ncastorina/ncastorina.github.io> (público, rama por defecto
-`main`). Los cambios van en un branch y se integran con un Pull Request; no se commitea
-directo a `main`.
+Code at <https://github.com/ncastorina/ncastorina.github.io> (public, default branch
+`main`). Changes go on a branch and are integrated through a Pull Request; nothing is
+committed directly to `main`.
 
-> El repo usa **SHA-256** como formato de objetos (`git rev-parse --show-object-format` →
-> `sha256`). Git no puede hacer fetch/push entre SHA-1 y SHA-256 (`mismatched algorithms`):
-> requiere Git 2.29 o superior (probado con 2.56.1) y no se debe recrear el repo en SHA-1.
+> The repo uses **SHA-256** as its object format (`git rev-parse --show-object-format` →
+> `sha256`). Git cannot fetch/push between SHA-1 and SHA-256 (`mismatched algorithms`):
+> it requires Git 2.29 or later (tested with 2.56.1) and the repo must not be recreated
+> in SHA-1.
 
-## Publicar
+## Publish
 
-GitHub Pages publica **la raíz de `main`** automáticamente en cada push: no hay build,
-ni carpeta `dist/`, ni paso manual. Alcanza con mergear el Pull Request.
+GitHub Pages publishes **the root of `main`** automatically on every push: there is no
+build, no `dist/` folder, and no manual step. Merging the Pull Request is enough.
 
-> Como Pages sirve toda la raíz, **todo lo que esté en el root es público** en el dominio
-> (incluidos este README y los `.md` de documentación). No agregar borradores, duplicados
-> del sitio ni archivos con datos que no deban publicarse.
+> Because Pages serves the whole root, **everything in the root is public** on the domain
+> (including this README and the documentation `.md` files). Do not add drafts, site
+> duplicates, or files containing data that should not be published.
 >
-> Si en el futuro se quiere publicar solo `index.html` + `assets/`, la vía es un workflow
-> de GitHub Actions que arme un artefacto (`actions/deploy-pages`); requiere cambiar
-> **Settings → Pages → Source** a "GitHub Actions".
+> If in the future only `index.html` + `assets/` should be published, the way to do it is
+> a GitHub Actions workflow that builds an artifact (`actions/deploy-pages`); it requires
+> changing **Settings → Pages → Source** to "GitHub Actions".
 
-| Concepto | Valor |
+| Concept | Value |
 |---|---|
-| Peso de la carpeta publicada | ≈ 6.7 MB |
-| Descarga inicial (imágenes + CSS/JS) | ≈ 2.38 MB |
-| Imágenes de la página | 44 WebP · 1.94 MB |
-| Imágenes "ver tamaño completo" | 20 optimizadas · 2.94 MB · solo al hacer clic |
+| Published folder size | ≈ 6.7 MB |
+| Initial download (images + CSS/JS) | ≈ 2.38 MB |
+| Page images | 44 WebP · 1.94 MB |
+| "View full size" images | 20 optimized · 2.94 MB · only on click |
 
-## Estado
+## Status
 
-- Auditoría aplicada por completo (P0, accesibilidad, formulario, rendimiento, P2).
-- CSS/JS, links de "ver tamaño completo" y el fondo de Experience usan rutas **relativas**:
-  el sitio ya no depende del dominio para renderizar. `marble.jpg` se sirvió local.
-- Imágenes optimizadas: **44.3 MB → 1.94 MB** (-96 %), sin cambios de layout.
-- Full-size de los lightbox: **19.85 MB → 2.94 MB** (-85 %), con tope de 2560 px.
-- Carpeta reducida de 75.2 MB a ≈ 6.7 MB (se archivaron fuera del sitio los masters
-  originales, los full-size originales y el proyecto Mobirise).
-- Snapshot previo a la auditoría eliminado: sigue recuperable del historial de git.
+- Audit fully applied (P0, accessibility, form, performance, P2).
+- CSS/JS, "view full size" links, and the Experience background use **relative** paths:
+  the site no longer depends on the domain to render. `marble.jpg` is served locally.
+- Optimized images: **44.3 MB → 1.94 MB** (-96 %), with no layout changes.
+- Lightbox full-size images: **19.85 MB → 2.94 MB** (-85 %), capped at 2560 px.
+- Folder reduced from 75.2 MB to ≈ 6.7 MB (the original masters, the original full-size
+  files, and the Mobirise project were archived outside the site).
+- Pre-audit snapshot removed: still recoverable from git history.
 
-## Documentación
+## Documentation
 
-| Archivo | Para qué |
+| File | Purpose |
 |---|---|
-| `docs/audit/AUDIT-REPORT.md` | Qué se encontró y qué se corrigió (histórico) |
-| `docs/audit/.audit-ledger.md` | Decisiones y evidencia de cada fase (histórico) |
-| `AGENTS.md` | Reglas operativas y verificación antes de dar algo por hecho |
-| `DESIGN.md` | Cómo se ve y por qué: tokens y patrones visuales |
+| `docs/audit/AUDIT-REPORT.md` | What was found and what was fixed (historical) |
+| `docs/audit/.audit-ledger.md` | Decisions and evidence for each phase (historical) |
+| `AGENTS.md` | Operating rules and verification before calling anything done |
+| `DESIGN.md` | How it looks and why: tokens and visual patterns |
 
 ## Mobirise
 
-El sitio se generó con Mobirise, pero **Mobirise está retirado**: no se reabre el proyecto
-ni se regenera el sitio. Todos los cambios se hacen a mano sobre `index.html` y su bloque
-`<style>`.
+The site was generated with Mobirise, but **Mobirise is retired**: the project is not
+reopened and the site is not regenerated. All changes are made by hand on `index.html`
+and its `<style>` block.
